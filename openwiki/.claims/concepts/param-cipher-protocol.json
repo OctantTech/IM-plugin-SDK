@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4499570231131476a9866001f1c76d8c16e7608b67f83a58aad3b19e2a30a95a",
+  "claims": [
+    {
+      "id": "claim_a40229f524f7458b8b3ded1f4f9a9efb",
+      "statement": "插件参数密文协议在 src/crypto.ts 中分为两层：传输层用 SM2 公钥加密前端载荷（Sm2Keyring / encryptSm2Payload），落库层用 SM4-GCM 信封加密参数值（ParamSecretBox），两层使用互不相干的密钥体系。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:101cc781cfe2af2b7b160ac6158a934c8385cf901130d3a727efddb61b1097f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YTNkOTcxYTBkYzczNWU3NGIwNGY3ZGZlMmZjZTM5MWZmNWMxNGM2YWIwMjJlNTk3NDdlMWYwNDRkNTBmNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4ZDk1YzMzMjZkMDc3Y2ZjY2I3OWVlNWZhNTZjOTJlMDRiMDFlY2U5ZmE1MzI4ZDU4N2Y0M2Q2ODNhYjEyODMifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L210-L269",
+          "version": "repo-lines-v1:sha256:de3e7920be12931ecc4024e2159289b07da2ae626550bdcd6db8be9cd27b1ea4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYTk2YmRmOWFmYTljMWVkOTA3NjgzMmMwZDM1MTgxY2YyZmRhMDJiZWI3MDQ5YzA4YTc4Y2Q1MTU5MjAxNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYzE3NzJkMDQzZDRhOGU1NzE3ODk3MGFkNDFkOTk2ZDczMjk4YTk5OTdlYTA1MGEyYjNhOGQ1NDkxNjkwMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L59-L125",
+          "version": "repo-lines-v1:sha256:bbf3204106509deed4a8bc004f1253a3fa5862dc7601ed31691c5169ba9a0c80:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OTE1NDliYWZmM2JkZDU2OTJjMzZmYjVlY2ViN2UzNTgwZmUzYjA2M2Q4ZDM0OTJkOTAxMDVjNzQ2NTg2NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhYWFkMWIyMThmM2RkMWU2ZmY2ZjYwOGQ0ZDhjYmI4NTVkZWI1MzQyNDE1YTkzNzc4NTY5ZWY0NDg5OTk2YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMjQyNGE2MGU4NTIyMzdkYjA1NDcyNzFmYjQxODhkNzlmMTUxM2M3OWY3ZDg1M2Q1NmZmYmVkNjcxZjQwYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_242c9906c16449c59f8a03387341f74e",
+      "statement": "SM2 传输载荷必须是一段 JSON `{pluginId, key, value, ts}`（ts 为毫秒数字，encryptSm2Payload 缺省填 Date.now()），且加密与解密两侧都显式传 cipherMode=1（C1C3C2）；换成默认排列的外部实现会解不开。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L127-L133",
+          "version": "repo-lines-v1:sha256:2371bc2b5097dff775805d539b21b8ae3bd8a203c7fee9057394911691607631:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc3OTdiOTNjNTE3MjhhZmM2MjllOTcwOGZjYTI3OGNiMjA0NGUzODg1MDkyODAwZWQ2Y2RkMTkyNTQzNjE3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI5NjQwNzljM2M1YzgxNTIwZWYzM2EyYjlkMmUxNWExYjg0ZDcyODBkYjg1OTBkY2Q2NTc0N2UzZTAxMmE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTJmYTc3ZWVlMTEyOTRiOTNlMjBhOTlkYTI5YjZmNTBiYzJiNDQwZTQ3MjY2NWQ0YjBhMTM0NmYyNTQ2YzJlNyJ9"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L92-L99",
+          "version": "repo-lines-v1:sha256:ebff12288bb4ecd113ae0e282fe51bfbcf700ab3c3585abbac34ca9af3828739:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RjNWVhNjQwYTVjZWI2MjlhNWNkZjFlOWNhNDEyMjdlYjk3MDcxNGJjY2ViZmUwYTY4NThlZTU0ZjY4NzVjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQ0ZDBmZDQwZjdiZTVlNDcxNGRkMDQxYmNjYTA1YmE0MWNmMmUxZjQ5NDdjOTAzMTdhYjFiOTQwZmRjMjM5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk5OWNlNGUxZjk1MDdjZmQzODI1Mzc0M2E3YTM5NThhMTAyMTIxMGFlYTMzNjAyNzc2YzViZmEyYjgwZTU0MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_05adc4ea7f3744b2bab758b769bd8927",
+      "statement": "decryptParamPayload 依次执行解密、JSON 解析、四字段形状校验与时间窗校验，并将失败映射为固定 code：未知 keyId → invalid_key，解密失败或非 JSON → decrypt_failed，字段类型不符 → envelope_invalid，时间越界 → stale_timestamp。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L101-L124",
+          "version": "repo-lines-v1:sha256:35650a064421d69d46d2a35f8c83369287a34c18e2e68d719c2f9367a3959041:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MjdkYjA4ZmRlNjY2MTdlOGY1ZWQ2YzEzNGVkZGFkNjllMWY2Y2ZhOGZkMzI5MWUwZmQ2OGE2NzcwY2I3MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxOTA4ZTc5MzZhYmQ4ZjM0MDU4Y2YzZWRmYjYwZTJiZjgxMjBhNjE3OGE4OWZhMWI0NTg0OGQxNWYwMWY5YTcifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L25-L34",
+          "version": "repo-lines-v1:sha256:802732b02a33db824d753600bab99130dc496f4a47bf7c9683ec21339c6f6a5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMWQyNjQ1YTNjMjZlMjgzOTcxYWZiOTQ3ZTdjYTU2ZmZkMDgxZTkzYTI0OGZmZDQ4MjNlMjk4MGQ1YjMxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3OGRhMTI3MzdkOThiODc5MmYxMjQ2OGJmODJmODdmYmYxYTkwODg0OTBkNTg1MjQ3ZGZjZGM1ZjRlYTNiYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkNDRmZmMzM2VkNTlhZjYyZDI3NjcyZWU0NmQwNjRhNjRjNDBmYzg3NTQ4YjFlOTY2OTNjMDBjYjE1YjQzNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e683061db7a4962b9369f9608b1187f",
+      "statement": "时间窗由 assertFreshTimestamp 以 Math.abs(now - ts) > ttlMs 判定，默认 ttlMs 为 2*60*1000，因此是双向的 ±2 分钟窗口（未来时间戳超窗同样拒绝），非有限 ts 也拒绝；该函数可注入 now/ttlMs 以便测试不依赖真实时钟。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L140-L149",
+          "version": "repo-lines-v1:sha256:4c25a76e5e841ea7cf9b9ddd678227a4e3b1ba9d2d6bdf338eee20ae6732e459:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZDhlYjZlYjhjNGM0MmFhMWVjY2YxMGY1MDc4ZGNjODVmNmZlNzIyNGQ2YWVmODUwZWY5ZmZjM2QwZThiMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmMGYzMjZkZjk3M2YzMDUyY2VjYTQ5NmJkNGUyYWExNmRiYmIzYjBlYmI0NDdkYzQyODhjYjVhMzJhNmZjMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYzNhMWQwNmNmMjEzODQzMjNiNjYxMDZiOWFmYzJiMzMwZTg0NTE4N2Y3MWZiNDk2OGRjZWNiMTE0YmY5YzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e4a3832dcf9437d8b90f8a6dc1e12db",
+      "statement": "SDK 不做 nonce 级防重放，也不校验载荷里的 pluginId 是否属于当前请求上下文：decryptParamPayload 只是原样返回 pluginId，nonce 去重与 pluginId 一致性必须由 API 层负责。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L101-L124",
+          "version": "repo-lines-v1:sha256:35650a064421d69d46d2a35f8c83369287a34c18e2e68d719c2f9367a3959041:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MjdkYjA4ZmRlNjY2MTdlOGY1ZWQ2YzEzNGVkZGFkNjllMWY2Y2ZhOGZkMzI5MWUwZmQ2OGE2NzcwY2I3MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjJmZjVmZWVjNjBmNTg3YzhmYWU0ZTg3ZjgwOWE2NjFjZmZlZDZiNDdhYWU1ZjZkNmEyNjUzYWE4OTUyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxOTA4ZTc5MzZhYmQ4ZjM0MDU4Y2YzZWRmYjYwZTJiZjgxMjBhNjE3OGE4OWZhMWI0NTg0OGQxNWYwMWY5YTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1f61cc9a1e843cfaf36791255253b7b",
+      "statement": "Sm2Keyring 的密钥选择完全由 keyId 与数组顺序决定：不传 keyId 时取 keys[0]，未知 keyId 抛 invalid_key（消息含 unknown SM2 keyId），publicKeys() 返回整个环；构造参数 activeKeyId 被保存但类内无任何读取点，因此不参与选密钥，注释宣称的「当前 + 上一个」轮换窗口并非代码约束。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L59-L89",
+          "version": "repo-lines-v1:sha256:5bd39fd2503f21975d3ae4162d5bb303bfcfbba73f0ef0e92cabdc84aaa671d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OTE1NDliYWZmM2JkZDU2OTJjMzZmYjVlY2ViN2UzNTgwZmUzYjA2M2Q4ZDM0OTJkOTAxMDVjNzQ2NTg2NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhYWFkMWIyMThmM2RkMWU2ZmY2ZjYwOGQ0ZDhjYmI4NTVkZWI1MzQyNDE1YTkzNzc4NTY5ZWY0NDg5OTk2YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyM2Y5YzU5ZWVmZTE4NGM2MWU0MDZmYzgwNmU3OTFiN2UwMThhZjkwZGQ2NWVjMGExZTZmNTYwODdmYWU4MWYifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L75-L82",
+          "version": "repo-lines-v1:sha256:9f9ee85fc3439a5a1c856f75eac318fc2f36086022572873cacac470f91550ac:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODJhZDA1NTQ2ODU0ODNiOWY2YTRjNjJmNGZjOGNjZGJlZjQ0Y2E4NmFlYjE3OThiN2QyZTM5MWI3MzcyNjZmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTBhODc1NmE5OGI5NWVlNTc1YmVlZTQ2MDA0OGM3ZmM5N2E2N2FkNGRkMTU1YWMxYTg1OTdlYzY1YzRmYTI4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGY0M2ExNjIyOGFlMDAyMGM3OWYyOTI4NTc4MzZlNmYzNWRmNTBjOTQ4ZmE0YTI1YzgxMTk0OGY3NjUxODM3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_282be579e3be47538b0c8316bb5b8b56",
+      "statement": "Sm2PublicKeyInfo 声明了可选 staleAfter 字段，但 publicKeys() 从不填充它，前端因此拿不到公钥的有效期限，无法据此自动切换密钥。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L51-L57",
+          "version": "repo-lines-v1:sha256:a44f737b0feca16b5ec374b1177c3debb9059ae6f6b96cca35676cecbe9cc04b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQ0N2JjNTVkNzc4Y2U5NjUwNGZmZDc5MDA3MDU1NDAzMjIzYWNmNDA4ZWEyMzIzNjY1ZTVlNTdiMDhkNmEzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGY1NGNlMWUzNmQxN2NiNWM3ZGU0YmZhNjYzZTU0YjI3ZDkxYjBkMTdlNWRmMDMyODljNjE4YjgzODcwZDc5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA5MmJlNDhlYWFmZGI1ODM2MzhiOWEzM2YyMDQxZWNkMmExNWViMDczMmExOTQ1OTViMmJmMDY3NzY4NjVmOSJ9"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L76-L82",
+          "version": "repo-lines-v1:sha256:dff59e0d36b84d53c29b41104fcf438bcda3fb442e9fa1ad31391b716e81df1c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFkMGUzZjk0ODVhZDJhODJmYjI0NTNhNDM3MTAxNTlhOGJjZmQ1MGMxZGNhMTk4YWY3YjJiZTljMzllZjAzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU2YTc4NmFmNTgyZWZjZjI5YjI0NjkzZjQxZTIzMjM2M2IwYTkzNDExMTI5MzgwM2FlMWE3YjJkNGYwMmQ2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGY0M2ExNjIyOGFlMDAyMGM3OWYyOTI4NTc4MzZlNmYzNWRmNTBjOTQ4ZmE0YTI1YzgxMTk0OGY3NjUxODM3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_249fd5beef2440c6821a0bd69566d3ad",
+      "statement": "信封加密每条记录生成 16 字节随机 DEK 与两个 12 字节随机 IV；参数值用 DEK 做 SM4-GCM 加密，DEK 再用 KEK 派生的 SM4 密钥做 SM4-GCM 包裹，KEK 本身从不直接加密参数值。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L218-L241",
+          "version": "repo-lines-v1:sha256:796792f841b2222cf14750d959da4dcc2a49bc3a41bf846095548308cb752c50:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMDZkZjgyZWJmNWU1MWMwZmU0NjRkNDc2YWU0ZDFiMGM0OTEwYzRlN2JhYjliNzM1NTNkOGViNTZiMGZiYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjYTE0NTQwZGY5YjFmMmIwYzI4ZWY0Y2Q0Mjk5OTI5NTRmMDIyNTg5OTZlOGNjYWMwNmNmMWVhNjM3ZjgwZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MjVhZDFhMTViNDJkZGQzMDNkYzJhMDNmMDIzOGYyMTIxMzMwYjYyMDIxMGE0YjliMGFiOTc0OTRjYjQyMzUifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L47-L49",
+          "version": "repo-lines-v1:sha256:32d86812aa28f6acb6616e36c5a57269b230dcf8ccd5199c5ee0561bbad3ff75:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4Y2Q2OTE4YTdiNzU0MjJjMjE4YWM3OThmMjVkYmU2YWQxZjJmMjdjNDQzYjgwYThlOTY2ZjM3MDkyMGVlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTdmMTRlNTg0YTM3MzA5ZWE1YzhiZWVkZTc1NGJjZTg3Nzc1NTM1NDg2N2I5M2Q1YjkyM2ZhNTBhNTcyY2M0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJhOTE1OGNhZDc1NzMyM2YzY2U4MmUwN2MwOTZjZWM0Y2Y1OWRiYTk2MzBhMjAxOWEyNDZlZTM5OTMzY2U1OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_088bfecc27fb4eaf95f9bf8edba6a203",
+      "statement": "deriveSm4Key 用 SM3 对「32 字节 KEK 拼接 utf8 label」求摘要并取前 16 字节作为 SM4 密钥，且强制 KEK 为 32 字节；生产路径唯一的 label 是 `dek-wrap:${keyId}`，其中 keyId 是 KEK 的 id。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L173-L178",
+          "version": "repo-lines-v1:sha256:aa183e333ad881b915abc304fe0cc191f17b3b7eed0a9a4cde1ec2463ed4c9e6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmViMTM2MjVhMTY5NmU0YTdiZjFlYjc4NGQ3MzNhNDAxYjFlOTM3NjA0NTliM2QwMjZlZmU4ZDg5MTljNGYwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjExN2E0OTY4Nzg1MGQ4MWY2NjFkNzYxZDRlZDlkM2JhNjY0ODE5MzViMDAxNWE5OGE5OGM0NTViOGU0OGU5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODBiYjVmNTVmN2JlNGQxZGYwNzc2MTQ1M2I4MjM0ODY1NGY3YzY3YjZhMmZhZWU1NTUyNWZjZjU0NTdjMDJlMyJ9"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L227-L233",
+          "version": "repo-lines-v1:sha256:433aadf9f5bed3a8935fbf9104e826643712b40ded6b0c29e6c240b254161e34:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZkNWEwMGY0NWM4YmZkZmYzMjhhYmFmNTk4ZGNmMzVmNzRhMGIxNjBjNDBkNzc4YWIyOTczOTAzNTk4ODFkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk3YzUwMGM5NGU5NzZjOTgyM2IwNTc0NzA0ZWU5ZGI0NzZjZWQ0ZGZjN2IwMmQ2N2UzNjZmM2VlYTY2YTZlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQwMTNiMTJmZDY2YjlmMmUxMThiMjM1NzRhMGEyNjU3NmVhNDg1MTY5MTg5ZGIzYWYyMGEyOGE5YTdkOWM4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY1ZWM2OTY1N2YwY2MxZTAyZWQ1ZDY2OTk4NzZkN2RjNDU3NmIyZWE2M2Q2ZDc1YmZiNDM2YjdhY2U3ZWMxNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_37783de793204acb8231766ab116fac6",
+      "statement": "信封印封使用两条逐字固定的 AAD：值密文为 `plugin:param:v1|entitlement=<entitlementId>|plugin=<sourcePluginId>|key=<paramKey>`，DEK 包裹为 `plugin:dek-wrap:v1|key=<keKid>`；绑定 entitlementId 而非 installId 是为了让同一授权的新版本代码仓继承同一份密文。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L166-L188",
+          "version": "repo-lines-v1:sha256:d0c6f83d5e5beb5fbb35fb63d0e5c565d0ee972f4a1e447b0518d915e1f942dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhM2I5M2EwMjNlM2I2N2MwNTFmNThmMGM2ODVhY2IzY2YwNzliYjM2OTYwODVhNjEzZGI3NTBiOGFiNzBlNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiODY5NzJjMDc4NmUxMDIxYTc2OTIyMjQ3YWQwNjE1NDhlYjEzNjgzZTgyMTMyOTIzN2Y4YTcwZTg5YTUyNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5OWZjOTEyNzI2YjgxZDMwODc0ZDMyNTU5ZjJhMjZkZmNkMzA0NzViMmMxZTg1NTIxOTQxYjNmODcwMDg4ZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6760eb9ea294e1dbc30a931dcdfd034",
+      "statement": "落库字段格式为 valueCipher=`${ctHex}:${tagHex}`、cipherIv=12 字节 hex、dekWrapped=`${wrapIvHex}:${wrapCtHex}:${wrapTagHex}`、cipherAlg='sm4-gcm'、cipherKeyId 为 KEK id；读取侧的 StoredSecretEnvelope 把 cipherAlg 放宽为 string，因为 text 列读回来不再是字面量。SM2 的 keyId 不落库。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L151-L164",
+          "version": "repo-lines-v1:sha256:393f0bb3cb71f79bedea7759b11765d7679fd9f1db499408091aaec42dd79ede:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNzBhYTdjN2YwNDQzNzdiNTM4ZTMzODM0OWZlYjgwMDNlODgzMTc0ZWU3ZTZiZGY2NDVmNDk5NGRlYjE1NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0Zjc2MjNhMmRlMWQ2NDNiMjEwZjVkMGE3NmJiYTI1ZjllYjFmMDg3MDE0NTIwMmViN2I1MDBhM2FlY2M2YjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyNmY3NGYzNzE2YTQ0ZWJiZWFiNDQ2ZGEyYTFlYjM5YmJhMzkyODE2NzA4MTUyMDUwYmFkZmRmOTJkNjJjOTMifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L234-L240",
+          "version": "repo-lines-v1:sha256:b25941b4dfb0349cd6300159b47c117b30a4c0d6bfbe8f167afa99255d192d44:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlhNDdkM2Q0MGVmNGRkZWM2ODI4MzRhYmMwOWI4NjJiMWJmYWQzN2M4Y2IwODcxM2Y3NTY4MDhjNGYwNTQ2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzYwYjg4YTA1ZDViNTM4NDc2MDIyOWJlNjA1NzJmZTYyYjFjMjljZGM1N2VkYjVlNjk1MWRhYTRmZDQ2YzgwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjYwNTJhNzI3NDQ1NWVlMzgxMDFiMmQxNDI3ODVhZDU4MGU4NWU5Mjc2OGVkMTQ5Y2NiMWIyMzg4OWYxMjUyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmU4NjU2MmE2ZWU4NjAzYTk4OThjOTJiZDYyY2I1M2Q2ZjQyNThiMmZmMTRkYTI3OGRlZmJhOTAxNjMwNDcxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_49f14d96b89b47d396d282c3d8335e6a",
+      "statement": "ParamSecretBox.decrypt 的契约是永不抛出解码失败：算法不符、冒号分段缺失、hex 解析错误、DEK 解包失败、tag 不匹配全部返回 null（整体被 try/catch 兜底），因此 ParamCryptoError 声明的 tag_mismatch code 在仓库内从未被抛出。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.test.ts#L84-L92",
+          "version": "repo-lines-v1:sha256:0b1b3ad3e8b425b690b77d71872e4eb938f3368ddf66b3ba815a12017b02f9c6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y4OWY3NTExOTA4OTUzM2VmMDM4M2U4NGZjMWJhZTJiZDk5NzI3ZmQ0M2FmODcyMmQ0MWNjZTRiMzljMmE4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE3MzQ5MmQ4OTQ2YjFkMGY5ZDljMDRiNzA0YTkyMGYyNGY4OWVmN2M3ZjczMTFhODU5OWQxMGM3ZjYzNThkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZhMjVmOTljNzQyN2QwOWIzNjk5OTA3MDNlYjgxZGY1YzQxYzc1MzcyMmI3MDBkODM0YjdhNzBmMTQyN2VmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRhNGRiNjJlYWFmZjU3ZDc0YWE5N2NhZGNjYmY2NGM3OWFiZTNhNjEwMzkxYWRhMDJiY2QzMTQxMTZmOGNmYiJ9"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L243-L269",
+          "version": "repo-lines-v1:sha256:2ccc016a1e877c2349aa2b4d3d21bc060225577874f52679a0ed441b5f88fb6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NzE1NjcwZWNlZDZhZGZiMzE1NWQzNDBhY2MzOWEzYmQ4NzQyOWZhMWU5YmU5N2YxOWQ2ZTE2MTQwN2ZjMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZDllOWNjYzYzMWIzNWVlN2NhMzhiNzNjODIzZDFiYjhhYzBhN2UyMjk5MzJmZjE5ZWM3MzYyMjdmYzBkZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a68b5833bb147df9339541accbb296e",
+      "statement": "KEK 由 loadParamKekFromEnv 从环境变量读取：PLUGIN_PARAM_KEK 若匹配 64 个 hex 字符则按 hex 解析，否则一律按 base64 解析，解码后必须为 32 字节；PLUGIN_PARAM_KEK_ID 缺省 k1，且函数接受注入的 env 对象便于测试。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.test.ts#L94-L105",
+          "version": "repo-lines-v1:sha256:9681b23ba7924849146563bd837647cdd1fc7993f4d60d7f7d97c685c977ee13:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OWQ1Yjk5ZGYwMTcyOWMwZWM2YTU1MGY4YzYwMzQ0Zjg3MjcxNjYyNTRkYWQ0YTA5MzE4MTA0OWEyZjA5ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMWU0YjdmZGZhNDMyMDU4Y2MyNTA0MTMyZGEyNjgwMzYzYjc1ZTZhYmQ2ZThmMGNmNmFlYzg4YTU3YzBlZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L190-L207",
+          "version": "repo-lines-v1:sha256:965830a29abacbdef4caf319d270d3fa3d9a2b7b74bdc8ae8fe4e90f7db0d6de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiYTRhYWZkYWU0M2Q5MzcyNzEwMzIwY2IyZGYzMTE3NmNjYTUxZmU5YTA1M2ZmZjYzZTVhYzIzN2U1YjEyMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZmZhYzZiZTJhZWQ5NjMzZTA3NWU0MzEzNjgzMmM2OTIxMGRkOGZhNzQ5ZDM1Nzg1YjgyYzM0NDY2MDQ3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmODdhMDRlMTRmZjhlMGQ0MWExMDJjNjIzZTRmYjM3MzhhZWU4ZTNmZTJmZTdiNDVkMjhjYjJkZjE5NTkyMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec77a0f997b1470c9e02d7eccbe61889",
+      "statement": "由于 ParamSecretBox 实例只绑定一份 KEK 和一个 keyId，而记录的 cipherKeyId 同时参与 DEK 派生 label 与包裹 AAD，记录本身是自描述的，但没有任何按 cipherKeyId 选择 KEK 的多 KEK 环；更换 PLUGIN_PARAM_KEK 或 PLUGIN_PARAM_KEK_ID 会使存量密文全部不可解，KEK 轮换只能靠读旧写新的数据迁移。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.test.ts#L84-L92",
+          "version": "repo-lines-v1:sha256:0b1b3ad3e8b425b690b77d71872e4eb938f3368ddf66b3ba815a12017b02f9c6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y4OWY3NTExOTA4OTUzM2VmMDM4M2U4NGZjMWJhZTJiZDk5NzI3ZmQ0M2FmODcyMmQ0MWNjZTRiMzljMmE4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE3MzQ5MmQ4OTQ2YjFkMGY5ZDljMDRiNzA0YTkyMGYyNGY4OWVmN2M3ZjczMTFhODU5OWQxMGM3ZjYzNThkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZhMjVmOTljNzQyN2QwOWIzNjk5OTA3MDNlYjgxZGY1YzQxYzc1MzcyMmI3MDBkODM0YjdhNzBmMTQyN2VmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRhNGRiNjJlYWFmZjU3ZDc0YWE5N2NhZGNjYmY2NGM3OWFiZTNhNjEwMzkxYWRhMDJiY2QzMTQxMTZmOGNmYiJ9"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L210-L217",
+          "version": "repo-lines-v1:sha256:9750fb0b2be65c795270c258ab41dd8395075ddacbc6825faf2e676edb968d6e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVhOTZiZGY5YWZhOWMxZWQ5MDc2ODMyYzBkMzUxODFjZjJmZGEwMmJlYjcwNDljMDhhNzhjZDUxNTkyMDE2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2NjMTc3MmQwNDNkNGE4ZTU3MTc4OTcwYWQ0MWQ5OTZkNzMyOThhOTk5N2VhMDUwYTJiM2E4ZDU0OTE2OTAxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmZjNmU4NTY4NjU3NTFmYWI2NjMwYmZiMTg2ZjBkMDI2OTcyYjdiZWIzZWU2YmM1ZDEwYmYyODIyMGI0MzRjYyJ9"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L250-L256",
+          "version": "repo-lines-v1:sha256:4317de214187b6c859bdef63d5476986ce5a1f59626088dd5b145ba62a9603d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE3OTFlMTMzN2RlNzQyM2RlMjI2YWQ5MzNlMDYyOWEzNWFhMzNmODQwZDM1NmEzZTAxYTJlZDhiNTdkMTU0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZhZDEyMWZkZGVkZGY0ZTQ3MmZjNTJkODE0NTdjZWYxOGNiZTZkODQzM2IyNDRjY2YyZjEyNjI2ZGY2NzljNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA5M2E0NThhNzZjYzg5YzYzNGE2ZTk3OWM0ZmQzYjExOTIzZDMwYzA5YWQ1NGI5MzI2ZGIyZmQ3YjA2NWZmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODFkNjM4OWEwMzg3YjU0YTZiZDM1NTIxODZhNzM1ZGY5MWI3OGU4ZWU1ZjdiMWY0OWQ2OGUyNWJhZDJiMDE2MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4985c6914fd34a5d94cadad5fcabad22",
+      "statement": "部署脚本 scripts/generate-keys.ts（bun run keys，对应 package.json 的 keys script）生成 SM2 密钥对与 32 字节 KEK，按 PLUGIN_SM2_KEY_ID（形如 sm2-YYYY-MM-DD）/ PLUGIN_SM2_PRIVATE_KEY / PLUGIN_SM2_PUBLIC_KEY / PLUGIN_PARAM_KEK / PLUGIN_PARAM_KEK_ID=k1 五个变量输出，并要求只写入服务端 env 或 KMS。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L18-L18",
+          "version": "repo-lines-v1:sha256:466810504b3b894507b0f12d974a9067661a3f33d42b46ff37bd1a06b521419e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY2ODEwNTA0YjNiODk0NTA3YjBmMTJkOTc0YTkwNjc2NjFhM2YzM2Q0MmI0NmZmMzdiZDFhMDZiNTIxNDE5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY2ODEwNTA0YjNiODk0NTA3YjBmMTJkOTc0YTkwNjc2NjFhM2YzM2Q0MmI0NmZmMzdiZDFhMDZiNTIxNDE5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGU0YjJlZDA1YmNjNTEyOTMyYzBiZjVkMTg3YjVhOTdlYjU2ZGM1NThjNmZkYWExNjgzMWJmMTQwZmRhNzJhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU0ZmRmZGE3NzI4MTgyMzE2Nzg5NWRjMTcwYTg1N2E0OGMwZTJmYzIzMTViNmM2ZTcwNGIzYzE0OWQzNGMzMSJ9"
+        },
+        {
+          "resource": "repo://scripts/generate-keys.ts#L1-L24",
+          "version": "repo-lines-v1:sha256:5875b0a8718ac64d6ad501f56bab08170d77e249f6cea2a049f389f205347220:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZjkzYjVmODY0ODZhMDEwMTEyOWY2NGE5M2I2NjM2MDQ0NDQ1YjMzYTIxMTFhN2I0NTY0YjA5MGFlNjU4MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_875de12e602b4a84a3e0a2381db1df08",
+      "statement": "src/crypto.test.ts 钉住了以下行为：SM2 往返与 publicKeys 只暴露一个 keyId、过期时间戳被拒、错误私钥解密失败、unknown SM2 keyId 消息、AAD 三元组任一项改变即返回 null、篡改密文与换 KEK 返回 null、KEK 的 hex/base64 两种编码与非法长度报错；未来时间戳超窗、非 JSON 明文、载荷形状不符（envelope_invalid）等分支无独立用例。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.test.ts#L22-L105",
+          "version": "repo-lines-v1:sha256:0f5ef4982ad99030f2624b6c2ccb0e7a035757b0faf2af84fa267d2c7cc46255:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYThiZTIzYWU4ZDMxZmE0ZjNlOGMzMWQ3ZTVjMWUyNzE1OTk3NzZjZWNlMjgxNTA5NzY5ODhlZjY3MWQ4MGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNjViYjU0Y2Q3MTc1MWE3YTk2MDExNjUwZDg0MjZiYTA1MzEwMGZkNDE0Zjc1MWRjYzA4MzUyZGY2M2QwNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88f71a4aa0ad4146aa47ec37c44d17c0",
+      "statement": "密钥生成脚本必须在仓库检出中运行：它以相对路径从 ../src/crypto 导入 generateSm2KeyPair，而发布包 @octanttech/plugin-runtime-sdk（exports 指向 ./dist/index.js 与 ./dist/index.d.ts）只打包 dist / examples / README.md，不含 scripts/ 与 src/。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L2-L13",
+          "version": "repo-lines-v1:sha256:b22edbe4337126a8d14a4b7bd3f13008cdf82faaf34f477c03786ae6e9998ac8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZGI3MzZmODIzZTIyYWJlNWYxMTUyZDVjODNmNGM5NTcxOWQ5YjhkODU4MGEzODE0MzlkNzU4MWIwYThiMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZmY4ODc5OWE0YWQ5NDM1NDQxMDE5MDc3YTQwMjk5MjMyZDdmODEyYmJkY2RjNjUzYWUzM2E3NjRjNjNiOTcifQ"
+        },
+        {
+          "resource": "repo://package.json#L36-L40",
+          "version": "repo-lines-v1:sha256:75f70bf5412957384ecc8cf85069213d875ea204368e8b3de18c1e9c53e7c0cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0NmMwYmYwMzk1MjgxYzBjZGI2YjhhZThiZTVjNGYwNjhlN2Q5NTk3MDlkMDhmNjRlZTA4NTgwZjA5OGRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdlZDFiMWY1MDE2NTg4ZGViZDVjNzFiYmE5ZmM3YWQyNmQ0MjhkMmEwMGE5MTY2OTVlZjNmNmFkODhlNDZlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ2NjJhNDMwYjcyOThkODI5MGViNjY1MmNjMjM2YTRhNjlkNGE1ZjViNGY3ZDE5M2M0MmE4ZDViZTY4YzgyNyJ9"
+        },
+        {
+          "resource": "repo://scripts/generate-keys.ts#L12-L17",
+          "version": "repo-lines-v1:sha256:9f1381267f222fd0fc91b395c8b9f3d4e5690bd5deed8cad426b92a61f5ba72f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc1NTA5YzljNzI3OWI0MjM5MDY2OWQ1ODI4YWI1NjFhMDY5MWRiNWM4NGRmYTdlNDhlZDA5MDhmYjc0YTU4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFjZTFlYjM3MmQ0YjA1ZDI1OTNhYWQwMGIxZTdlNzk5NDQzZTgxZDQzNzQ5OTVlMWU1NmNjNDFiNGM1ZDJmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZhZmZiZmFlMzY5NTU0NzM4MmIwNzlkZmMwMjg4NjVmNjUzMzY0MzJkODRlNzNmNmUxNDAxOWE2MjA4YjZlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQyMjk2NWIyNWI4NDI3YzJmZmI0MTMxODEwODU3NTdkNDE1NGQyNDI4MTI1NzUzNjE1ZDA1NTkxMGExNjE4MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1928d05470db4ca89d0b4e0c6c400846",
+      "statement": "src/crypto.ts 文件头注释与 src/crypto.test.ts 的用例标题把信封 AAD 描述为绑定 install/plugin/key，但实现 aadFor 绑定的是 entitlementId（SecretAadContext 注释明确「授权 id，不是 installId」），测试断言的也是 entitlementId 变更导致解密返回 null；协议以函数体为权威，注释在这点上滞后。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.test.ts#L73-L81",
+          "version": "repo-lines-v1:sha256:a174166d48e9dbdab89060efab060ee2faa9228886e4db0c9fd82660db955fb5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZlMzM0ZDI0ZGJkYjY2ZTU4NmIwYTBhOGIyYjNiMGQ5YmJlNGE4ZTAwYmJmNDE5NWE5YmNmYzJmZGMwYTNhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc5OWQ5OWFlOTM4OTI4OWYwMmNiMWFmMTcxMWI3OWVlNTIyYzY1NmM4NDY4ZjE4ZWE2MWYyZjQ2OGZiYWM5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQ1Y2I2MjJlZDdhODdmY2I1YTU2OTc1MDVhYjk1OWI0YzA3ZThlOWVlODNjOGM2OGE3YjU5YzgwODE2OTA0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJkYjU3YmIzNGNjOTg3YWVkNTBiODUzNjUzM2FmNWU3ZDE0MjdmNjI3MzkyYzNkY2E4NmYzMjIzYWVmOTYyZSJ9"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L166-L184",
+          "version": "repo-lines-v1:sha256:52a10e23e4778bfe0ba33f5c7956aad83ee4d5a404a5c0a7641927ecd8bbb806:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhM2I5M2EwMjNlM2I2N2MwNTFmNThmMGM2ODVhY2IzY2YwNzliYjM2OTYwODVhNjEzZGI3NTBiOGFiNzBlNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiODY5NzJjMDc4NmUxMDIxYTc2OTIyMjQ3YWQwNjE1NDhlYjEzNjgzZTgyMTMyOTIzN2Y4YTcwZTg5YTUyNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZDQ3NGE1NGM3N2FmNWZjMWU3ZjdmZTljM2ZkNWVhZWUzYTllYzliMDUxYTg5Y2RhZDNhYjlhNjRlOGUyMTEifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L9-L9",
+          "version": "repo-lines-v1:sha256:e0898cb5cb4eafab49a0f554b59a8effe401c40d8207b940537482b0b337aa2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA4OThjYjVjYjRlYWZhYjQ5YTBmNTU0YjU5YThlZmZlNDAxYzQwZDgyMDdiOTQwNTM3NDgyYjBiMzM3YWEyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA4OThjYjVjYjRlYWZhYjQ5YTBmNTU0YjU5YThlZmZlNDAxYzQwZDgyMDdiOTQwNTM3NDgyYjBiMzM3YWEyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI0MTJlOTNiOTExYzNiNjZmYWI5NGZkMWE4MDU3Y2I1MDQ5NWI3NjVhNjI5MjViNWI4YmQ5ODY1Y2YwYWFiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjcxZTk4MDQwNzE2YmNlMDIwYjM3ODE1M2JiMGNlNWFiMDAzOTQ3MGVkMTRmZWI2MDJlN2NkYjU4Y2FlYjAzOSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.5.2",
+    "at": "2026-11-18T07:40:41.930Z"
+  }
+}

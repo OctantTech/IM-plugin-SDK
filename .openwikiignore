@@ -1,0 +1,35 @@
+# OpenWiki 文档 agent 的排除清单（gitignore 语法；只约束文档 agent，不影响 git）
+# 密钥 / 本地状态：绝对不允许读取或写入文档
+.env
+.env.*
+!.env.example
+!.env.middleware.example
+!.env.server.ssh.example
+*.pem
+*.hex
+*.key
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-*
+/data/
+backups/
+logs/
+# 依赖与构建产物
+node_modules/
+bun.lock
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+dist/
+build/
+.svelte-kit/
+.next/
+coverage/
+.tmp/
+.turbo/
+*.tgz
+*.log
+# 工具与归档
+scc
+.DS_Store

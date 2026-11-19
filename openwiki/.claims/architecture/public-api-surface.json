@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cf232adea22aabe3342b0756de4be0f572ce129e5e3b788bc56b88de9a146714",
+  "claims": [
+    {
+      "id": "claim_680ab30ed68c42d1ba1d75d8e5791d5f",
+      "statement": "包名 @octanttech/plugin-runtime-sdk 只有一个入口：package.json 的 exports 仅映射 \".\"，且该键下只有 types→./dist/index.d.ts 与 import→./dist/index.js 两个条件（无 require/default），main/types 指向同一对产物；src/index.ts 仅由 4 行 export * 聚合 crypto/dependencies/manifest/sm4，因此公共 API 是单一扁平 ESM 命名空间，没有子路径导入，也没有 internal 边界；当前共暴露 40 个运行时符号与 20 个纯类型符号（manifest 29、dependencies 10、crypto 14、sm4 7）。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L2-L13",
+          "version": "repo-lines-v1:sha256:b22edbe4337126a8d14a4b7bd3f13008cdf82faaf34f477c03786ae6e9998ac8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZGI3MzZmODIzZTIyYWJlNWYxMTUyZDVjODNmNGM5NTcxOWQ5YjhkODU4MGEzODE0MzlkNzU4MWIwYThiMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZmY4ODc5OWE0YWQ5NDM1NDQxMDE5MDc3YTQwMjk5MjMyZDdmODEyYmJkY2RjNjUzYWUzM2E3NjRjNjNiOTcifQ"
+        },
+        {
+          "resource": "repo://src/index.ts#L1-L4",
+          "version": "repo-lines-v1:sha256:09644d8a089404f15277cb6ff2f9ad80cbbbc617a5feaf1fc1f3f573648e7b79:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQxZDZlMGIxOWJlZTM4YzE4Njg2ZWJkZWRhOGM0NDkwYjJlM2Q4OTllYmU0Njc1MjFkN2RjMzQyNDFhMDNhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk4ZWRiOGVkZGE0ZWM3YTU5MWY3Y2IzODI5NWQwNTg0MTYxMDcwMjZjZTIyZGU1NGZjZDJjNTgxZDFjYjMyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52d6fec31a9e44b2acc8e9049047a5fb",
+      "statement": "在已有模块中新增一个 export 会自动成为公共 API（无需修改 src/index.ts），只有新增模块时才需要改 index；但入口的聚合正确性没有测试覆盖——四个测试文件都以相对路径直接 import 具体模块，没有任何测试从 ./index 或包名导入，因此漏把新模块加进 index.ts 不会被 bun run test 发现。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.test.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:4dc72020cd65db34c7217d1d45eb693420c251f52a13c4cb67faf657548ed608:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MDNhNjRhNzkzYWM1ZGE0MWZiZTdiYjgzYTM2ODNiZWYzYzc1NTU3NTQwN2NlOGI1YThmMjM5YzMxMDE5NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMTFlNGMwZGFkZDEyYTBmZTIzZWQ0ZmU4N2NkMzU3ZTNiMTY4ZGI4YzIyNWM5ZDVhYjM4YjljY2E1M2MyYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZTM3MDFiYTRhNTdkYTM1NGQwMTVjNzFjZjRkZDgzZWMyZmI3ZGVhOWRhMTEyYjVmOWY3MmYxNjljY2E1NWEifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.test.ts#L1-L2",
+          "version": "repo-lines-v1:sha256:d66d2bc533790476eed1df75f22d92e38a46589b18a7ab9b0ec45c704e770d92:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYwM2E2NGE3OTNhYzVkYTQxZmJlN2JiODNhMzY4M2JlZjNjNzU1NTc1NDA3Y2U4YjVhOGYyMzljMzEwMTk2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRmN2UyM2NmOWNlNGEwNWE2NjkyYTAyMDBhMGQzYjFkYjViNjliNzU0YTdkZjJkZWRkZmM5NDVkZjlmMWIxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZhM2I1Yzc0YjI0M2Y4MTJmNWRlOTY1OTNjZTBhOTljYWEwMzFhNzcxMDZmNDkxYmM3MGM1NzBkOGU0MjVhMiJ9"
+        },
+        {
+          "resource": "repo://src/index.ts#L1-L4",
+          "version": "repo-lines-v1:sha256:09644d8a089404f15277cb6ff2f9ad80cbbbc617a5feaf1fc1f3f573648e7b79:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQxZDZlMGIxOWJlZTM4YzE4Njg2ZWJkZWRhOGM0NDkwYjJlM2Q4OTllYmU0Njc1MjFkN2RjMzQyNDFhMDNhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk4ZWRiOGVkZGE0ZWM3YTU5MWY3Y2IzODI5NWQwNTg0MTYxMDcwMjZjZTIyZGU1NGZjZDJjNTgxZDFjYjMyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/manifest.test.ts#L1-L7",
+          "version": "repo-lines-v1:sha256:a66eae482c6012cb64dd9da3d234c1e6db4a440122dc0743e6a15583c1aa8b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYwM2E2NGE3OTNhYzVkYTQxZmJlN2JiODNhMzY4M2JlZjNjNzU1NTc1NDA3Y2U4YjVhOGYyMzljMzEwMTk2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYzOTA3NWI4OWZmNmUwM2I1NjViMDg4OTE4ZDIzMDM5NWVlNjVhMjI4YTBlODI3ZGE5MjI5NjE2YWM2MWM0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU3YTNkNTFiNTAyZjQ1YzBhMjYyOGNkZjU4NmQ1Nzc3MDRlMzU2YWYwODgxYWUyMGJiYjY5OTU2NTVkMzkwMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_826e8a83970e4917828b35cfd31cc729",
+      "statement": "v4 统一插件是当前上架契约，由 unifiedPluginManifestSchema、validateUnifiedPluginManifest、UnifiedPluginManifest、UNIFIED_PLUGIN_PACKAGE_EXTENSION（'.plugin'）与无 kind 参数的 validateUnifiedPackageFileName 构成；v2（validatePluginManifest、pluginManifestSchema、PLUGIN_KINDS、PLUGIN_PACKAGE_EXTENSIONS、expectedPackageExtension、validatePackageFileName）作为 legacy 兼容从同一入口并列导出。",
+      "evidence": [
+        {
+          "resource": "repo://src/manifest.ts#L15-L26",
+          "version": "repo-lines-v1:sha256:c795b742a62130d3a008b187a0e0b6fdc97b7df16c22e77258308c9083340c58:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNGM1ZjYwMWYyNmFjYjY5ZDQ4ZTgxYTQ5NTMzNDFiMzZjMjY3N2E1YmI3NmM4Y2FlNDNkMmFlZmQ1ZTU1NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNDI0ODdlODA0Zjk2NTFmMWYxOTI2NmNlZDBhMTNiOGVmOTZhNGQ5YzJiYTlhMWIyMTgwMTQyMThhYmQxNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNDA3OGMzODgzMzg2ZWU4NmIyZmNhNWY1N2Q5Njc1ZGMzZDgxMjU1ZjhkOWU1ZmIwZTFlNTE1YzRmMDQ5ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MTdlZDEzNjE4MTBmY2I0Y2I4NWNlMGEzYTgzNGY4YzhhZDdkYzgzZDQwYjJlYjdhMTgyN2JjY2JlN2Y2NWQifQ"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L280-L289",
+          "version": "repo-lines-v1:sha256:79857db7e4c2c4bfbe8baf0369eaa9e52654d52dbe59b04062d6983e095e85b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYmU0ZWQ0MzU4NWEzNDJlZGMzNzg1NDRlNWQ5M2Q1MzUwMmI5YzZhM2Y5ZDNiYmVlNGIwMGVhYWE0YmU2MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YjQ0ZDYxYzlkMmFkYTRkMjVhNjk0MGM2MmQ2YjE1ODFlMTc5NzhjY2UyMGM4NmFlZTA5YWY4MTNjMTk0YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNjU3OTkyMmJmZmIxNzEyYzk3ZmIwOGRiMmIwNjk0NDU2NjUxYWFlYzQ1MWM3YThmY2UzMDIzNDdmYjU5OTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwYTJhZTdkYzRjNzA4MzA2YWQ5ZTA4MzQzNzJhZmVjNDhkOWM1OWE2NTA4OTNiYjAxYWQ1ZDAyNjE5MTM4NTcifQ"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L390-L517",
+          "version": "repo-lines-v1:sha256:e6db5da62f6a3cac27325c0d6685f548c8dc52c736fcb7708c719bb69d5d4d6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5OWM0MmJkNmJkYjA3MjE4MzBhMmNmZTcxYzliNmZlNmI0YjVkOGUwNmVlYWY3YTE3N2MwYTBmZTMzYzViOGY4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiY2JkYjVjNzU0OWVmYWQ0NTA0M2QzODEzMGRjZTRlYTliMTVmMTlkOTI5YzFlMjA1MWI3MjZmNzgxOGU3Y2NlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b53d4aa1ddc04089bf1798e9bfad9a4a",
+      "statement": "公共 API 中没有按 schemaVersion 分派 manifest 校验的入口，也没有 @deprecated 标记：调用方必须自己判断走 validatePluginManifest（v2）还是 validateUnifiedPluginManifest（v4），两者返回的 Result 类型也是并列手写而非共享泛型。",
+      "evidence": [
+        {
+          "resource": "repo://src/manifest.ts#L244-L278",
+          "version": "repo-lines-v1:sha256:1e38602b3f59f420c88062374eeda7c3bed9cab6cc84e958b7101c945cc18756:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NjMyYTlkMDg5MjE2OThkNGNkOGQxOTliNmVjNzU0N2I5NGZjZGY5NzU1NjQ1NzQxMGU1YWNmZjU0MDdjZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOGEzYzVmZjA4ZGQ3OTYwMDllNjFlNjY1NzU2YzVhNTY3YTkyYTUxZTg2NGQ1MzkxOTE1NzcxNDZjNGRlMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4OTE2NmQ5MDZhYjlmYjgwZGNmZjlhNjQ4YTcwZDYxYTRhYzA3ODY4YTUyZmQzZWQzOTg3MzM2MDVhYzlmOGUifQ"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L489-L504",
+          "version": "repo-lines-v1:sha256:6b606896b55e25f76708b530a218f5e2a9df9e27415192b309b64161f5ec6b0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllOTc0YWFlYmY1NGI0Y2FhYTNkZjIxYThjYjliZTljOGFhZDk5ZTAyNDk2OTk0NDY2YzE1YmVlMmMyOGZhZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOGEzYzVmZjA4ZGQ3OTYwMDllNjFlNjY1NzU2YzVhNTY3YTkyYTUxZTg2NGQ1MzkxOTE1NzcxNDZjNGRlMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNDgzNWZlZDBmNzY5YTk4MDM0MTAyYTMzN2U4NjAxNTE0NWJjZjFmNWFjOWNiMzk2MDU5MzM1MzgyNTg2NWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72c850fab7a643c6a6b68b25fe78c134",
+      "statement": "两个 manifest 校验函数把 zod issue 摊平成 `${path.join('.')}: ${message}` 字符串数组（根级用 \"(root)\"），并返回填充默认值后的 schema 输出对象；因此 PluginManifest / UnifiedPluginManifest 的可选性与 plugin.json 原文形状不同。",
+      "evidence": [
+        {
+          "resource": "repo://src/manifest.test.ts#L58-L68",
+          "version": "repo-lines-v1:sha256:11b0d2a2665782b8c04786838713e2f0d8a30941176eb5f4fcf18cf5e05876ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNGZiOGZmM2ExZjk1NzJiZjQ4M2E4MGViM2Y5NDYzODhiZjY4YzNmOTVhNzcxMGQ2NDllNGY3YjExZDI3OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0YmE3MjYzYzEwODcwMmE1NWNjOWRjZjU4MWYxMTMzMzc4Mjk3NmRlN2U2MDRkMTIxNWU2ZDhjZjUxYTA4ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NjE0NmRhYjExMmJlNDVkYWMxNjFlY2ZmNzBiNDhmYTMxMWVlYTE3MzY1OTRiY2ExMjY1MThhZGY0MTllMWEifQ"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L248-L262",
+          "version": "repo-lines-v1:sha256:29859af661ebdec837162959d679ba0c6ae29356837a770e8907b5b9580c3573:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiN2U2NzMwYzk3NDE5ZjYyNjU2OGNlMjhjZjUxOWEwMWFmNjNlZGJhYjg0ZmNlZmEwYTA3ZDY4Nzg1MmY4MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljNDRkNzQyZTEzYzNhYmQ3ZGVhNTEwMTVlMTEzMzNjYTBkMzUwZDNkOTczMjEwZmU5ZmQzNDUyOTNmYzZmMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZDNlNjU4YzFiMmI2YmU1NTBmNzQ1ZmU3YWY3OGJhMTRmYWZhYWI4MzQzNDhlMmVjZjE5N2NlOTFmMzQ2YTUifQ"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L491-L504",
+          "version": "repo-lines-v1:sha256:281550e6feeb1b8b95902da5bb6345e015628dc51d33073a18cb941d3d08675d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MzJiOWEyYTA0ODBiZGM4ZTIxYjQzZjhjNDMzOWQxNjM5N2E2Y2UwMzE5ZjJlZWZhZDBjMDY1ZGVjODhmMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyMzY1M2RjNzJmZjI5NmQ0ZDI1M2Y1NmI5ZTlkOWQ4NzU0MmFhM2MxZmI0MTA2YjhjOThiYzk2MTEwNzA4NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNDgzNWZlZDBmNzY5YTk4MDM0MTAyYTMzN2U4NjAxNTE0NWJjZjFmNWFjOWNiMzk2MDU5MzM1MzgyNTg2NWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db5695c3c57447e09437f09fdbc1d0e1",
+      "statement": "两个包文件名校验函数（validatePackageFileName、validateUnifiedPackageFileName）返回内联匿名联合 { ok: true } | { ok: false; issue: string }，没有导出对应的命名类型，宿主无法为这一结果声明可复用类型；且二者签名不对称（v2 需要 kind，v4 无参）。",
+      "evidence": [
+        {
+          "resource": "repo://src/manifest.ts#L269-L278",
+          "version": "repo-lines-v1:sha256:0a4f04ce3ad03703286741845b6ffae9ab9fd31c716b6bace646093808cdff73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiY2Y5OWYyNzkzZGNlMTBlMTllMWRlMjQ0YjI3YzEwNmRhOGExYmNkNjlmMDJhMTcyYzhiODE4MjRmNzg4ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2MWEyMTA3NWRlZDhjMDU3MzViMzY1MDdkZDRlYzNkMGY5MzRiZDJhNTVhNzNiYTgwZjI5NGMyMTU4NzQwZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4OTE2NmQ5MDZhYjlmYjgwZGNmZjlhNjQ4YTcwZDYxYTRhYzA3ODY4YTUyZmQzZWQzOTg3MzM2MDVhYzlmOGUifQ"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L507-L517",
+          "version": "repo-lines-v1:sha256:22d01bf1e2df3b9bafb29bac50765b7a55aae1f743c6c292593674c2d9e50309:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTliNzk5MzUyZDQ0NDdiOWRhYTI1NTYyYTU4ZWE4MDI2YmZlNDQ5N2I2YWQzYmQ1NWEwYWI1MTZkNmQ0MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YmU5NDYzZWRjZmMxNTk3OTY2NjcyMTI3OTE1OTgyZmU2ZDVjYjFiODRkMzY5OGRiMDFiZmYxOWJjZjQ4NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d59b5a9fdf6a4a758382902103c9834c",
+      "statement": "v4 的能力声明只以 zod schema 形式导出：tools/skills/hooks/runtime/hostApis 有结构定义，而 capabilities.provider 是 z.record(z.string(), z.unknown())，即无任何 provider 结构定义；这些子 schema 单独使用时不触发父级 superRefine（如 secret 必须出现在 permissions.secrets 的一致性校验）。",
+      "evidence": [
+        {
+          "resource": "repo://src/manifest.ts#L328-L374",
+          "version": "repo-lines-v1:sha256:8bb85dce09c6792fe3397fb51c35dc738907ec01786825ecb9b9f5a4ab0f9ad8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MzJkYjJkODkxMzg5NGQ3YWIzZjNlNmQzYjFhYzYwMWIxZTAzMDA3YzBjZGFmYzRkNjJlNmNiM2UzMzQ5MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOGEzYzVmZjA4ZGQ3OTYwMDllNjFlNjY1NzU2YzVhNTY3YTkyYTUxZTg2NGQ1MzkxOTE1NzcxNDZjNGRlMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4YzUwYmI5YzU4NTUzYWZiYmY0ZjRmNzJjNDE3YTEzNmNhYTdmNDhhN2UzMDhjMGU5Y2Q0YzExMTVmZmFiNDkifQ"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L376-L388",
+          "version": "repo-lines-v1:sha256:fbeec3625bf32ba1435a998206a732b467782c3bf18ccf610485fa882576a831:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNzdmNWU1MDcyMjQ4NmZmMGY0YjNmYzZiZjc0NWY1YWM5OGU4OGUxN2FhZTdiNWM1MWE2MWE4MzQ0NmIwZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZTExMDU3N2QxOWQ5NDk0MTAzMjRhMzAwY2E0ZWU5NzY5ZDRhZThkNmU0OGZiN2E0M2EwMWU5NWNhYzhhMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZTk3NDdmMjRiMGFiMDQ2Y2JiMzhkMTQ4NjczZDhmNmFmOWUwNmQ5YTIzOTZlOWVkOWM2ZmRjYzk3ZDFlNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzBkYTFkODRlNjZkMDljM2U4ZGU1NzIyNDkzYWJkNGY2MjJmMjliMGI5Y2E2ZGM5YWM1ZjBiMTgyNjZmNmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1aa8da2484f4ebf91729f7c57b8fd78",
+      "statement": "README 示例 import 的 definePlugin 与 defineTool（from '@octanttech/plugin-runtime-sdk'）在仓库内不存在（也没有 defineProvider / defineRuntime），照抄即编译失败；README 宣称的「工具/Provider/Runtime 定义」「脚本协议」「宿主 API 类型」以及 package.json description 里的「工具定义」在代码中分别只对应 zod schema、scripts 路径字段与 capabilities.hostApis 的 6 个字面量枚举；缺陷记录见 /openwiki/quality/defects.md。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L16",
+          "version": "repo-lines-v1:sha256:b9095c31601b8af374cf4ee345d293a59171e22246aa46492c9c356d37c44468:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MzBjNzZlYjM4NmEyNWZlZjBiNmI0NmRkN2E3NzgyNTcxNDRkNGUyZjY4ZDQyNDEzNjBhN2IxNjBiYmE4OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxYmU3OGQ2YmY1ZThjMjY3OGRhNzMwYjBkZWYyY2QzMDYzZTQ2YzBiYjRlNjUwZDgzOTRjMDFjYTUxZDZhZjEifQ"
+        },
+        {
+          "resource": "repo://package.json#L31-L31",
+          "version": "repo-lines-v1:sha256:570b1afe6139e8173b5b11c0184354b3e5276523a2b63b7a22188c0f7c20a189:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcwYjFhZmU2MTM5ZTgxNzNiNWIxMWMwMTg0MzU0YjNlNTI3NjUyM2EyYjYzYjdhMjIxODhjMGY3YzIwYTE4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcwYjFhZmU2MTM5ZTgxNzNiNWIxMWMwMTg0MzU0YjNlNTI3NjUyM2EyYjYzYjdhMjIxODhjMGY3YzIwYTE4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMWJlOWMyODU4MzhlM2FhMWMwN2QxMTRhMDI2YmJjMDZkNzllZDBhYzJiNTBkMDc3YTI4ZmRhNTI0NzdkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWUxYmU5MmM2ZjkwMzM0Yjg0Mzg0YjBmYzFlYmU0MDVlNmZhNmM1NjE3MDE2OTJhN2E5NGZkOGQ1MDE3NGNiMCJ9"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L376-L388",
+          "version": "repo-lines-v1:sha256:fbeec3625bf32ba1435a998206a732b467782c3bf18ccf610485fa882576a831:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNzdmNWU1MDcyMjQ4NmZmMGY0YjNmYzZiZjc0NWY1YWM5OGU4OGUxN2FhZTdiNWM1MWE2MWE4MzQ0NmIwZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZTExMDU3N2QxOWQ5NDk0MTAzMjRhMzAwY2E0ZWU5NzY5ZDRhZThkNmU0OGZiN2E0M2EwMWU5NWNhYzhhMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZTk3NDdmMjRiMGFiMDQ2Y2JiMzhkMTQ4NjczZDhmNmFmOWUwNmQ5YTIzOTZlOWVkOWM2ZmRjYzk3ZDFlNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzBkYTFkODRlNjZkMDljM2U4ZGU1NzIyNDkzYWJkNGY2MjJmMjliMGI5Y2E2ZGM5YWM1ZjBiMTgyNjZmNmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_028b8bf46c74482ab63737a6bcc377ac",
+      "statement": "resolveDependencyGraph 是依赖解析的唯一入口，数据访问完全通过注入的 CatalogLookup，选项为 ResolveOptions（rootVersionRange、ownedPluginIds、maxDepth 默认 8、maxNodes 默认 64），失败码是封闭的 6 值联合（not_found、invalid_range、no_matching_version、version_conflict、cycle、limit），计费只计算不扣减。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.ts#L278-L295",
+          "version": "repo-lines-v1:sha256:6e5005bd122b318182df332ad5d88162c3bddfa1dc33fa41ee2a6b4c78060b02:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMzhhYzEwYjQyNjgxMWFmNjA3ZDE0YmM3MTY3Zjk1MDBjMTQ1ZDM5ZTFmYTlhNmQ3YmRkNmRhYjM5NzM3OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjM2EyMDc3NGQ1YzJiYjRjNzkwYzE4ODkwYTljNDk0Y2NiNTEwZmM4ZThjMDllYzc0NTE5YmMxNjRmYzc4NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0ODAxNmViYTY4MjRkOTYyYjNhMzczYTI1OTViZjhiYTkzYWJjYzk1YjkzMmY4ZTRhZWUzNGNhMDkyMTAxYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L61-L99",
+          "version": "repo-lines-v1:sha256:65b2fb249afe50dc938acdc43bc0f26d21d8f2f6bb4d4638746d6f810ff750ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYjRhMTQ2OWQzODMyNDkxNzUzZDMwZTVlMGU4YzZiMmIxZjk4Y2Q3ZmJkYzkwZTk4MDk2MzNlMjNhNmEyMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZTA5NmUyYWQwOWU0NGY3YjRjMjI4NDczY2M4ODIyNzk0MjU3YjE0MDdiMjZjZDUzNGQxZTcwZTE1YmFjMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMmRkYzI0NGE3NWUwOTNhZWY1NjNlZGI1ODBjNTVmODMyMWE4ZTkyMGMxMDhkYTBhMWQwMWYyNGU2ZTllODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MGEyYjhiN2M3MjMyZDYyYzIzZmU0ODQ0ZWQ4NTFkOGNmNDY3M2MzMjVhODUzMDdmMTVkZDQ1N2ZhMzEyMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95c1328f697d4d869ee328b94a3888e9",
+      "statement": "PluginDependencyDeclaration 是 manifest 与 dependencies 两个模块之间的唯一类型桥，被 dependencies.ts 以 import type 引入，因此依赖解析在运行时不依赖 manifest 模块，而两份 manifest 的 dependencies 字段与 CatalogVersion.dependencies 共用同一结构。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.ts#L12-L20",
+          "version": "repo-lines-v1:sha256:ee8a589dd2c07e70743c4d6addbce9ae9c4efcf9ecf9a1c14664c5061b556e02:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE3MDNjMGMxMmQ1NDNmNGU2YWE4ZmI0YmU2MDQ2ZjU2OGJhMjU1ZmU2YWY1MGY4NjEwNzQ5ZWVmOWMyNWExZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI0MjBlYzQ5ZTU0YzQ1NTg3NjdmZTllNjkyZDg0OWZmNmQzOGQ2MGRlNjY3ODMxYTMxNzIxNjQ4OWEwMDgxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIzN2YwNDIyODg2MDg3ZWQ4N2RlNTBjZWFhZTlkY2YzNTk5ZjA4MzIyNzA5NmI3ZGFkN2JiZGY0ZjI5ZDE3NSJ9"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L28-L35",
+          "version": "repo-lines-v1:sha256:93786c49278d72c4c79b32ac302a43a4e7a1846a354d88adf2d299cea094aff1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIwZDA4NzNlY2UzNDA3NTBhNGNkMmExZTc3ZjBhNTY5NTYxMWEyYTE4NzNhNjdmODliNWFmYmNjNzYyNWM2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzEyMTU1YzY0ZjhlYjJjZWJhN2QwZTlmODE5MGJhZjhjYWY5N2NhMGE5YjUzOWViZjdiOTk1MmE3YWExY2E3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZjODllYTExMTdmNWNiOWQ3NWRjZjgyODU5MDg4ZTRkNWFhZDNlMWE0ZWVlMzRmOGIyNTUwYzE3YjQ0YWMwNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a21726afbd5a4fdaaabc99691dc65cbe",
+      "statement": "crypto.ts 的公共面分两层：传输层（Sm2Keyring、Sm2PublicKeyInfo、encryptSm2Payload、SM2_ALG）负责 SM2 解密与载荷结构/时间窗校验，落库层（ParamSecretBox、SecretEnvelopeRecord、StoredSecretEnvelope、SecretAadContext、PARAM_CIPHER_ALG、deriveSm4Key）负责以 AAD 绑定 entitlementId + sourcePluginId + paramKey 的信封加密；StoredSecretEnvelope 故意把 cipherAlg 放宽为 string 以匹配 DB text 列。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L151-L184",
+          "version": "repo-lines-v1:sha256:34bb631fbda530158493b9f8fb0460d31a1553999e2cb7fffb7f2444a6e05c64:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNzBhYTdjN2YwNDQzNzdiNTM4ZTMzODM0OWZlYjgwMDNlODgzMTc0ZWU3ZTZiZGY2NDVmNDk5NGRlYjE1NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZDQ3NGE1NGM3N2FmNWZjMWU3ZjdmZTljM2ZkNWVhZWUzYTllYzliMDUxYTg5Y2RhZDNhYjlhNjRlOGUyMTEifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L209-L269",
+          "version": "repo-lines-v1:sha256:a8db786d04ccecec3183c2eda3c090d412f354e9f739b0ad0533a580564968a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3YTExMzYzOGNhYzliYzhmZDRkZmU4MzgxODVkOGU1YmYzMjllNjcwYjA5NzUwMTBmYWQyYjE5ZjA5ZmViMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3YmE1YzFjNzIxMThhNDc4ODVjZTRlZGY4ZDgwYzQ3Y2Q0NmQyNGVjMTg1NzI1NGUyZjc0ZDEwYjE5MzFiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L22-L34",
+          "version": "repo-lines-v1:sha256:d35d9c8691689e1d236bd0933e82722408438c589356256baa99108d3ae30d21:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMGQ0ODc1ZTFjMTg3ZDQxNmMyOTVlM2E1OGNiZmI5OTZhZGUwZjM1Y2ExMTg3NWE3ZTNhYzQ4YTk5ZTAxMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllOWVjYmVkMjA0ZmE2OGJiN2M0NjE3MjU4YzZjNTUwOTU5NzI1ZWQwMzAzNmY5OGI4NTg1MjQ2Y2E5MDBiYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkNDRmZmMzM2VkNTlhZjYyZDI3NjcyZWU0NmQwNjRhNjRjNDBmYzg3NTQ4YjFlOTY2OTNjMDBjYjE1YjQzNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ea29b390a334b40a17ffc115ec2830c",
+      "statement": "ParamCryptoError.code 声明了 5 个取值，但 tag_mismatch 在仓库内从未被抛出：tag 不匹配与结构损坏一律由 ParamSecretBox.decrypt 返回 null 表达，把统一对外错误措辞的决定留给调用方；而 sm4.ts 的原语对长度错误抛裸 Error（如 \"SM4 key must be 16 bytes\"），与上层的 ParamCryptoError 错误类型不一致。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L243-L269",
+          "version": "repo-lines-v1:sha256:2ccc016a1e877c2349aa2b4d3d21bc060225577874f52679a0ed441b5f88fb6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NzE1NjcwZWNlZDZhZGZiMzE1NWQzNDBhY2MzOWEzYmQ4NzQyOWZhMWU5YmU5N2YxOWQ2ZTE2MTQwN2ZjMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZDllOWNjYzYzMWIzNWVlN2NhMzhiNzNjODIzZDFiYjhhYzBhN2UyMjk5MzJmZjE5ZWM3MzYyMjdmYzBkZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L25-L34",
+          "version": "repo-lines-v1:sha256:802732b02a33db824d753600bab99130dc496f4a47bf7c9683ec21339c6f6a5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMWQyNjQ1YTNjMjZlMjgzOTcxYWZiOTQ3ZTdjYTU2ZmZkMDgxZTkzYTI0OGZmZDQ4MjNlMjk4MGQ1YjMxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3OGRhMTI3MzdkOThiODc5MmYxMjQ2OGJmODJmODdmYmYxYTkwODg0OTBkNTg1MjQ3ZGZjZGM1ZjRlYTNiYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkNDRmZmMzM2VkNTlhZjYyZDI3NjcyZWU0NmQwNjRhNjRjNDBmYzg3NTQ4YjFlOTY2OTNjMDBjYjE1YjQzNGMifQ"
+        },
+        {
+          "resource": "repo://src/sm4.ts#L78-L113",
+          "version": "repo-lines-v1:sha256:4df1ada9d618a0ec08c48a1aa39d80d1016acb9b48155263e7e3621356a68ea4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYzE0MDVhNGNmZjExZmE0NjNmYzhhMjYyOGE0NmI0YTg3YTJkYjc1MTYzNDlkMzI3ODEwYWMzNTMwNDc5NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZDAzNDI1YmRmZTQwNzhjMjFjNDk2NjYwMDBmZjJlM2U0MGRhNDNmZDIyZjVlOGE4MGI4NmExZjIzMzE2NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiODE2ZDhjYmViZTMzNDIxMzBiYTU3NTY2M2ZlYmRiM2YwZWJjMjY2YzczMmE4NDY5YWMwMzMzYjVjZGMxOTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b22cc2bf6f6c45a19199923c5533bd14",
+      "statement": "sm4.ts 的全部 7 个函数（sm4KeySchedule、sm4EncryptBlock、sm4DecryptBlock、gcmEncrypt、gcmDecrypt、sm4GcmEncrypt、sm4GcmDecrypt）都是公共 API，但 crypto.ts 只用 sm4GcmEncrypt/sm4GcmDecrypt，通用 GCM 与 sm4DecryptBlock 目前只出现在用 AES-128 交叉验证的测试中——这些原语被公开是 export * 的副作用，属于事实公开的实现细节。",
+      "evidence": [
+        {
+          "resource": "repo://src/crypto.ts#L20-L20",
+          "version": "repo-lines-v1:sha256:83b6f1e49e1b8de046608ee78e12ba8d399619b665558d3c6b2edbd3989ced54:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODNiNmYxZTQ5ZTFiOGRlMDQ2NjA4ZWU3OGUxMmJhOGQzOTk2MTliNjY1NTU4ZDNjNmIyZWRiZDM5ODljZWQ1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODNiNmYxZTQ5ZTFiOGRlMDQ2NjA4ZWU3OGUxMmJhOGQzOTk2MTliNjY1NTU4ZDNjNmIyZWRiZDM5ODljZWQ1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI1YWFjNjZiYzk3N2IzN2IyYTM0YzIyMzg5MjM0ZTg2YTEwYzNiNzFmZGVhNDU5MjBmN2EyMjg5N2RhMjQwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzlhYjY2YjZmNjI5MDZlMzc1YzQwNGRjYmM1NGM5MzFmOTFjNTVkNTg0YzFjMjlhZjJjMzZjYjFjNjFhMjhkNiJ9"
+        },
+        {
+          "resource": "repo://src/sm4.test.ts#L30-L72",
+          "version": "repo-lines-v1:sha256:368c5e4895227aeeac180316a044b916abcade7b8028cd27799c8f2a8bba44c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NWEyMzc1YmFjYTdhNWVhY2YwNWViYzMyNDMxNGZiZmYyNGZiMDgyZGRhMmRmZWI4OTNjZmY1MzliZmM0MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExMjQzZmNlN2Y4NWNlNzAzZjZkN2Q1Zjg0ZTU1OTA0YmYwNzhhZjcyNzMxMzBhNDBmYTI5MWJkODUwMDEzMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://src/sm4.ts#L185-L281",
+          "version": "repo-lines-v1:sha256:454672b00ac566b8ef7e0cbbe486fba52ca9cdb23d564e6d9e6c2b0860149d1a:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZTQ2YzY5Njg2YTMxNjk4ODA1Y2EwMjRmNWQ4NWYwZjJkYTMxNTZjOTMxNTM3NzEzN2RlMDIwZmZkYmUyZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NmEwZGMxMDM5MjBiZmUyNGMwMWE0ODIzMmYzMTlmYjU4YzliMzc3YjJmZmU0M2ExYWY3ZWNjMmMzODUwZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41ff8f11ddb0443c9808d30fd8f15841",
+      "statement": "部署面与加密面是一对必须同步的公共契约：scripts/generate-keys.ts 用 generateSm2KeyPair() 输出 PLUGIN_SM2_KEY_ID/PRIVATE_KEY/PUBLIC_KEY 与 PLUGIN_PARAM_KEK（32 字节 hex），而运行时由 loadParamKekFromEnv 读取 PLUGIN_PARAM_KEK（hex64 或 base64 → 32 字节）与 PLUGIN_PARAM_KEK_ID（默认 k1），改动任一侧都会让已落库的密文无法解开。",
+      "evidence": [
+        {
+          "resource": "repo://scripts/generate-keys.ts#L1-L24",
+          "version": "repo-lines-v1:sha256:5875b0a8718ac64d6ad501f56bab08170d77e249f6cea2a049f389f205347220:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZjkzYjVmODY0ODZhMDEwMTEyOWY2NGE5M2I2NjM2MDQ0NDQ1YjMzYTIxMTFhN2I0NTY0YjA5MGFlNjU4MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/crypto.ts#L190-L207",
+          "version": "repo-lines-v1:sha256:965830a29abacbdef4caf319d270d3fa3d9a2b7b74bdc8ae8fe4e90f7db0d6de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiYTRhYWZkYWU0M2Q5MzcyNzEwMzIwY2IyZGYzMTE3NmNjYTUxZmU5YTA1M2ZmZjYzZTVhYzIzN2U1YjEyMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZmZhYzZiZTJhZWQ5NjMzZTA3NWU0MzEzNjgzMmM2OTIxMGRkOGZhNzQ5ZDM1Nzg1YjgyYzM0NDY2MDQ3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmODdhMDRlMTRmZjhlMGQ0MWExMDJjNjIzZTRmYjM3MzhhZWU4ZTNmZTJmZTdiNDVkMjhjYjJkZjE5NTkyMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b8c787c409f405d86080f8dd80bd8ea",
+      "statement": "发布产物由两条锚定 src/index.ts 的步骤生成：bun build 产出 dist/index.js（semver、sm-crypto、zod 标记为 external，保留裸模块导入并由 dependencies 保证安装），tsc -p tsconfig.build.json（declaration + emitDeclarationOnly + outDir dist，排除 *.test.ts）产出 dist/index.d.ts；files 只含 dist/examples/README.md 不含 src，所以 dist 是唯一对外契约载体，未被 src/index.ts 星号再导出的模块即使有声明文件也不可达。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L14-L19",
+          "version": "repo-lines-v1:sha256:00956154ec90e21195fd106213d657f75b7ce5d308648fab98b310d04e0560f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQyMjg0Nzk1N2E2MTViNzcyZTMxY2ZiMzdjZjU4OWMwMWY0MWI4ZTQ0Zjc5NDMxYTk2ZmEwZjBiMDc4MzVmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTI0NGFiNWFkOWNlNmYxYzc3NzQwZWY1MzI2ZGFmNmZlM2ZhZDIxNjdhNzNmZTU4OWU0N2M3MDY4NDgwNjhjMCJ9"
+        },
+        {
+          "resource": "repo://package.json#L36-L40",
+          "version": "repo-lines-v1:sha256:75f70bf5412957384ecc8cf85069213d875ea204368e8b3de18c1e9c53e7c0cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0NmMwYmYwMzk1MjgxYzBjZGI2YjhhZThiZTVjNGYwNjhlN2Q5NTk3MDlkMDhmNjRlZTA4NTgwZjA5OGRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdlZDFiMWY1MDE2NTg4ZGViZDVjNzFiYmE5ZmM3YWQyNmQ0MjhkMmEwMGE5MTY2OTVlZjNmNmFkODhlNDZlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ2NjJhNDMwYjcyOThkODI5MGViNjY1MmNjMjM2YTRhNjlkNGE1ZjViNGY3ZDE5M2M0MmE4ZDViZTY4YzgyNyJ9"
+        },
+        {
+          "resource": "repo://tsconfig.build.json#L1-L11",
+          "version": "repo-lines-v1:sha256:5e1ee3f1ed740d72c176f2032e311656cc6c1af8b45e71c72a3800b5308e0c1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.5.2",
+    "at": "2026-11-18T07:40:41.930Z"
+  }
+}

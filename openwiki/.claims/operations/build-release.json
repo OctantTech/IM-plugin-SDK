@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e9ca0cb1fff8f4525feb27573a94e0847e8117d68d99e4f3e1d95e6208a129c7",
+  "claims": [
+    {
+      "id": "claim_d34ba9779e2a4912a82d0f0d832a96de",
+      "statement": "tsconfig.json 仅用于类型检查（noEmit、strict、target ES2022、moduleResolution Bundler），include 只覆盖 ./src/**/*.ts 与 ./vitest.config.ts，因此 examples/ 与 scripts/generate-keys.ts 都不受 check-types 约束。",
+      "evidence": [
+        {
+          "resource": "repo://tsconfig.json#L1-L13",
+          "version": "repo-lines-v1:sha256:a68c9ee719865d3539c50212adcc2d8eb5e95a93d06056a3716321eaa07399ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_baf9498a5d444a71859f8d093c56b826",
+      "statement": "src/index.ts 只有四行 export *（crypto / dependencies / manifest / sm4），配合 package.json 的 exports 仅提供根路径 \".\"（无子路径导出），公共 API 面完全由这四个模块决定，不存在按模块的按需引入入口；该根导出在发布后分别映射到 dist/index.d.ts 与 dist/index.js。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L8-L13",
+          "version": "repo-lines-v1:sha256:94fcf542f37daf9a9813fd5111496666d72620d6a163765dcf6da72ccd2360d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MwNWJiOWY0YThiOTg0NTEwZjgxNWE1ZmM0MDc4ZDc3YzVhMjBlOTNmMzM3M2RjNWRkZTRhMzQxZDFiNDBjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjIyMzI2YjY0OWQ0OTEyY2I5NTU5MTkxYTdkYTBmZjVhODVhYzlmZTU4NjEwYWM0ZTRhMmViNTQ1NmVkMDc4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDZmZjg4Nzk5YTRhZDk0MzU0NDEwMTkwNzdhNDAyOTkyMzJkN2Y4MTJiYmRjZGM2NTNhZTMzYTc2NGM2M2I5NyJ9"
+        },
+        {
+          "resource": "repo://src/index.ts#L1-L4",
+          "version": "repo-lines-v1:sha256:09644d8a089404f15277cb6ff2f9ad80cbbbc617a5feaf1fc1f3f573648e7b79:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQxZDZlMGIxOWJlZTM4YzE4Njg2ZWJkZWRhOGM0NDkwYjJlM2Q4OTllYmU0Njc1MjFkN2RjMzQyNDFhMDNhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk4ZWRiOGVkZGE0ZWM3YTU5MWY3Y2IzODI5NWQwNTg0MTYxMDcwMjZjZTIyZGU1NGZjZDJjNTgxZDFjYjMyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_23402025b4f041cd9551d4ce094fb8a9",
+      "statement": "三个运行时依赖使用 caret 范围（semver ^7.7.2、sm-crypto ^0.3.13、zod ^4.1.12），且仓库根目录没有提交 lockfile，同一 tag 在不同时间安装可能解析到不同次版本，这是该分发方式下最现实的不可复现来源。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L16-L26",
+          "version": "repo-lines-v1:sha256:caab486638250d3e23492fe328a1f0508b789bdf9d63532381f741f6d31647fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMDQ0OGFhYjUzOTY0MGU1OGUyNzA1NmYwZjkxYmFmZDg0ZDNhYzQzNTI4YWJkOTgwYjQ3NjA3OTE3ZTE2NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZDg3ODliMDM1YjEzNzNiNmUwMTlkNWM3YjhiMWQzMDdjYjc3MDIyOTdhNTcxYjcxOGY0NWUwYWExOGMzZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_653226cad7f641d38d90274a98e93bc8",
+      "statement": "OpenWiki 文档刷新 workflow（.github/workflows/openwiki-update.yml）由 workflow_dispatch 与每日 cron（0 8 * * *）触发，fetch-depth 0 检出全量历史，以 continue-on-error 运行 openwiki code --update --print，删除 openwiki/.run.json 后用 create-pull-request 在固定分支 openwiki/update 开 PR，add-paths 仅限 openwiki、AGENTS.md、CLAUDE.md 与该 workflow 文件；OpenWiki 失败时末步 exit 1 让 job 失败但 PR 仍保留。它不构建、不测试、不打 tag、不发布，也不修改 package.json，因此与发布链路完全解耦。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L79",
+          "version": "repo-lines-v1:sha256:69eecc369a0f3fedd1640eb80553f25599edf55e8903d3ae8cafa783bb0c19a2:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a53cd5841596472fa86832c42d4a5c19",
+      "statement": "插件 manifest 中的 compat 只是 { host?, sandbox? } 的自由文本（各 ≤64 字符），不是 semver 范围且不参与校验，schemaVersion 则被限定为字面量 2 或 4，因此插件与宿主/SDK 的兼容性没有可执行检查。",
+      "evidence": [
+        {
+          "resource": "repo://src/manifest.ts#L113-L118",
+          "version": "repo-lines-v1:sha256:a957381bea4951685b909e3d3b9c54757de3468a19256ad9723f6e16f0b28e7a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMxNTNiOWUyN2Q3MjFiOTJiNmUyMTE1MTAzNzc2OGVhNTQ5NDI3ZjVjODVjZmUzMDMzZTU1NTgyM2RjNzM4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk3MjYzNDIxMzIxZmFjZmJmMDk1MWI5ZmQyNTQzMmQ3MDAwNjdkYmJmOGQ3NTI4NjRjYTQ3NzQwZDQyYzgwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjE4YTNjNWZmMDhkZDc5NjAwOWU2MWU2NjU3NTZjNWE1NjdhOTJhNTFlODY0ZDUzOTE5MTU3NzE0NmM0ZGUxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ4ODNjOTI4MzRlMzU4OTkxZmRkMGUwOGE5ZWVmNDhjN2E4M2QyYzgzYjBhMGNiODI2YTQxZjBiNjcwYjAwOCJ9"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L134-L139",
+          "version": "repo-lines-v1:sha256:eea02af2564135b0889ea4023157156cd130e4b3ba45365548913c6bef592221:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZmYWQwMjZiMGEzZWUwMTA4NjZhMGIyOTM2ZTkzNzY3YzBjZGY2OGEwYjE0Yjc0YTg4MmQxNGM2ZjQ3ODgyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAwYTg1ZTM1NTliYTA3YzQyNGI5OTYzNmIyNzIyZmNiMmY2OTcwYWE2Mjg2ZDYwYTkwMzEwZTk2Y2JmYzJiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU1YjRiMjE3MDE0YjhhOWI2YjU5MjkxNzFmNDMxNWI3NWMzZWY5NDMzODdiNGNlZWJmZTc0NWE5YWYzMThlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTg0OWYzZDg1YmRlMzA5Zjc5MzE4OWZhZDViNmJmMjM0ZjJmYzVlNmJmNzJkMzMyOGU2YmQwZTIzNzI0MDVhOSJ9"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L392-L421",
+          "version": "repo-lines-v1:sha256:97500cb90e5785c7c00bc86a974655609a4bd88c0d616983af6584a9ec598a37:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNDBhYTNkMjA4Y2IwNGI1MjFiYWY0NTk4N2UxM2Q4MGMwZDU4Nzk2YjY5NDQ4ZDUxYTYzYjA0ZjI3ZmJlOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMGE4NWUzNTU5YmEwN2M0MjRiOTk2MzZiMjcyMmZjYjJmNjk3MGFhNjI4NmQ2MGE5MDMxMGU5NmNiZmMyYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzYzBkYTFkODRlNjZkMDljM2U4ZGU1NzIyNDkzYWJkNGY2MjJmMjliMGI5Y2E2ZGM5YWM1ZjBiMTgyNjZmNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NDlmM2Q4NWJkZTMwOWY3OTMxODlmYWQ1YjZiZjIzNGYyZmM1ZTZiZjcyZDMzMjhlNmJkMGUyMzcyNDA1YTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7742023bf5e4f3ea4d1bdc37ee0f443",
+      "statement": "该包以构建产物分发：package.json 的 main 为 ./dist/index.js、types 为 ./dist/index.d.ts、exports 只有根路径且分别指向这两个文件，files 白名单为 dist、examples、README.md（不含 src 与 scripts），publishConfig.registry 指向 https://npm.pkg.github.com。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L1-L44",
+          "version": "repo-lines-v1:sha256:e9854e419df6be06899d1de1aad3b392ddfae3f7e439916298eabc1b1ea6f99e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75fb961f79b54b10bca267a6ae7bd2c4",
+      "statement": "构建由 build 脚本一条 && 链完成：bun build src/index.ts --target=node --format=esm --outfile dist/index.js 把四个模块打成单个 ESM 文件并把 semver、sm-crypto、zod 声明为 external（因此三者必须留在 dependencies）；随后 tsc -p tsconfig.build.json 以 declaration + emitDeclarationOnly、outDir dist、排除 ./src/**/*.test.ts 的方式只输出 .d.ts。脚本不清理 dist，删除或重命名源码模块后旧的 .d.ts 会残留在发布物里。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L14-L24",
+          "version": "repo-lines-v1:sha256:ac65b8f6c00dc82b8767b630d9f786e0cb5618634b7a0a89fe8040e1b0f3812e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMjI4NDc5NTdhNjE1Yjc3MmUzMWNmYjM3Y2Y1ODljMDFmNDFiOGU0NGY3OTQzMWE5NmZhMGYwYjA3ODM1ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMmZiOGU4MTQ4MzUzNmRkNmFmYjljZjFmOGQ4NDkwMWZjMTU3OTQ5NGM5NTdmNjEzYmU3YTVjNjAwNGI4YzcifQ"
+        },
+        {
+          "resource": "repo://src/index.ts#L1-L4",
+          "version": "repo-lines-v1:sha256:09644d8a089404f15277cb6ff2f9ad80cbbbc617a5feaf1fc1f3f573648e7b79:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQxZDZlMGIxOWJlZTM4YzE4Njg2ZWJkZWRhOGM0NDkwYjJlM2Q4OTllYmU0Njc1MjFkN2RjMzQyNDFhMDNhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk4ZWRiOGVkZGE0ZWM3YTU5MWY3Y2IzODI5NWQwNTg0MTYxMDcwMjZjZTIyZGU1NGZjZDJjNTgxZDFjYjMyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tsconfig.build.json#L1-L11",
+          "version": "repo-lines-v1:sha256:5e1ee3f1ed740d72c176f2032e311656cc6c1af8b45e71c72a3800b5308e0c1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_90f3fd3f48734bf38e5de85d2d8cb554",
+      "statement": "发布 workflow 仅在 push 到 v* tag 时触发，权限为 contents: read 与 packages: write；步骤顺序为 checkout → setup-bun 1.4.0 → bun install --frozen-lockfile → bun run check-types → bun run test → setup-node 22（registry-url 为 https://npm.pkg.github.com）→ 校验 tag 与版本一致 → npm publish（NODE_AUTH_TOKEN 使用 secrets.GITHUB_TOKEN）。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/publish.yml#L1-L30",
+          "version": "repo-lines-v1:sha256:277cd4b8635d01798a2dbbf5a05e2e01aefce25dc1191458aa24c51e878429ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlMWQzOWY5Mjg1MzYzMzg4MWJiNzZjY2I1ZGNhM2Y2NzYyMjk5M2EyMThlZTZkMGUwOWUzY2M2ZWI1MWNlMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNDk1NGVjYmIwN2M0NDliMGNmNGFlZTM1NTkzYmNhYmE3MjU0MzEzMmQyYWMyY2VhYWI1MDE3ZDE3YTM4NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_73e5bd24b2aa414aa4d8aa279a4b43f4",
+      "statement": "tag 与版本的自动化校验已存在：步骤取 GITHUB_REF_NAME 去掉前缀 v 作为 tag，用 node -p 读 package.json 的 version，不相等则 exit 1，且该判定位于 npm publish 之前，因此「打了 tag 却忘记改 version」不会再产出错版包；仍未校验的是 tag 是否指向 main 上的提交、version 是否按 semver 递增，以及 tag 是否附注带发布说明。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/publish.yml#L22-L30",
+          "version": "repo-lines-v1:sha256:d26da56e5f96c946c64da83accd910544fc5e93f832cea106b31b805a5c6e1f0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIyYmI0ZDc3Zjg2NjdlNjI3ZTRlNDYwOWY0MGM0ZDAyNDJjYjBkNmUyNDc3NDlmNWU4ODgyZmUzMjg4ZDIzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I0OTU0ZWNiYjA3YzQ0OWIwY2Y0YWVlMzU1OTNiY2FiYTcyNTQzMTMyZDJhYzJjZWFhYjUwMTdkMTdhMzg0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjdkMWYzNDNkNjRmZjRjY2QxYTQxMTJkMTVhNjg3MDA3ZWI2YTIzNWVmODEwZDdhZmQ5ZjU2OGUwNTgzOTgwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4385fe3b84fc42a99275c17717a9a162",
+      "statement": "发布链路缺失构建环节：publish.yml 没有 bun run build 步骤，package.json 也没有 prepublishOnly/prepack/prepare 之类的生命周期钩子，而 dist 被 .gitignore 排除；由于 npm 打包对 files 白名单里缺失的 dist 目录静默跳过，发布的 tarball 只含 examples、README.md 与 package.json，但 main/types/exports 都指向 dist，安装方首次 import 即解析失败，且版本号已被消耗。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/publish.yml#L11-L30",
+          "version": "repo-lines-v1:sha256:b700b950eb9f1cb94f2a4cee0897c29c0fd880f02abc690df6eb52e87f5f702c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTk5MTEwM2Y2YmE4ODhlM2RlNzY1MWM1YTMwNWM3N2U1NTQ3Njc3M2FiYTgzOTU5MWVjYzViZDBmMmFiMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNDk1NGVjYmIwN2M0NDliMGNmNGFlZTM1NTkzYmNhYmE3MjU0MzEzMmQyYWMyY2VhYWI1MDE3ZDE3YTM4NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMTc1MTUxNzJiNGMwZDAyMGI1NTgxZDFjMWNiNmRlZTMzNDk5MjZhOGUxYTczMjQ3ZDhiNWYwNmEwYTAwNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.gitignore#L1-L3",
+          "version": "repo-lines-v1:sha256:efae5eba61990c259445f86d63b63440be4de395b99768e3ecf73377a0d1caeb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZkMzBlNDQ2MjE4OWZiMTRkZDYxMWJkYjcwOGM1MTA2MzBjNTc2YTFmMzViOTM4M2U4OWE0MzUyZGEzNmM5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY5OTUzOWE1ZjE3MjAxNWMyNWU5ZjliMzk1OWRhY2IxMTZiMDdjMmY4ZTA1YmFjZDMwYTEwNTc2ZmFlMjRmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThhMTU0YTAzMWQ0YjVmMGVjYTViY2JiNGMxMjQ0ZDQ5NDhkODRhMTFkNjgxNDk2MGJlODMxYmM3MDM5ZTI2NCJ9"
+        },
+        {
+          "resource": "repo://package.json#L14-L19",
+          "version": "repo-lines-v1:sha256:00956154ec90e21195fd106213d657f75b7ce5d308648fab98b310d04e0560f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQyMjg0Nzk1N2E2MTViNzcyZTMxY2ZiMzdjZjU4OWMwMWY0MWI4ZTQ0Zjc5NDMxYTk2ZmEwZjBiMDc4MzVmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTI0NGFiNWFkOWNlNmYxYzc3NzQwZWY1MzI2ZGFmNmZlM2ZhZDIxNjdhNzNmZTU4OWU0N2M3MDY4NDgwNjhjMCJ9"
+        },
+        {
+          "resource": "repo://package.json#L36-L40",
+          "version": "repo-lines-v1:sha256:75f70bf5412957384ecc8cf85069213d875ea204368e8b3de18c1e9c53e7c0cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0NmMwYmYwMzk1MjgxYzBjZGI2YjhhZThiZTVjNGYwNjhlN2Q5NTk3MDlkMDhmNjRlZTA4NTgwZjA5OGRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdlZDFiMWY1MDE2NTg4ZGViZDVjNzFiYmE5ZmM3YWQyNmQ0MjhkMmEwMGE5MTY2OTVlZjNmNmFkODhlNDZlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ2NjJhNDMwYjcyOThkODI5MGViNjY1MmNjMjM2YTRhNjlkNGE1ZjViNGY3ZDE5M2M0MmE4ZDViZTY4YzgyNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_354767238b31413188df43e2a6bcf393",
+      "statement": "发布 workflow 使用 bun install --frozen-lockfile，而仓库树中没有提交任何 lockfile（无 bun.lock/bun.lockb/package-lock.json），该模式要求存在已提交的 lockfile，因此安装步骤是 job 最可能的第一个失败点，且发生在 check-types/test 之前；即使改用普通 install，三个 caret 范围的运行时依赖也意味着 dist 的字节内容不可复现。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/publish.yml#L12-L16",
+          "version": "repo-lines-v1:sha256:0e1d5b0b15cc3e243f5d0ceb3986876051dac0d5716236f5526d14dcdfc46c87:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA3YTk1MzlkMjk2MDY3ZDRlMjhmZTdlNmUyZGEwZmRmMGFhNzdjODQ0OTMzMzZlOTE1MjAxYmIxMDQyYmI5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAzNjY2MTQzMmFmZDM5MGEwZjQ1ZDNkM2ZjYjBiOWZkN2Y0OTE5Y2ZjYTg2ODg1N2YyYTEyZTAxMzM2MWMxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRkMjhlMGUxN2RjODBjOGE2ODhlZGFiMjlhMTkwZGY0NzE5MjBjMTA3NTQ2MWE1OWRiMTJiOTI3N2Q2MGQzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGYzZTVlODA3ODZmMmJmNzlhZDdjMzBiYzNlOGFiODY3N2YwZTJjN2I2OTI2NDU3ZTYyOTNjZjg1MGJiNzU5ZiJ9"
+        },
+        {
+          "resource": "repo://package.json#L20-L24",
+          "version": "repo-lines-v1:sha256:8c0c5eb6d9c688131f12b04b0fc1b12ab4dab8849d8e4d07932f05f7c5613f7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEzYjQ2OWQ5ZTA5NzU3MjI0NjY2NzM0YzllZjdiMjU0ZDg4NTM0ZjVkNWJiNzA5ODk2MDgwNWM1NTNkYzMwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTIwNDQ4YWFiNTM5NjQwZTU4ZTI3MDU2ZjBmOTFiYWZkODRkM2FjNDM1MjhhYmQ5ODBiNDc2MDc5MTdlMTY3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzAyZmI4ZTgxNDgzNTM2ZGQ2YWZiOWNmMWY4ZDg0OTAxZmMxNTc5NDk0Yzk1N2Y2MTNiZTdhNWM2MDA0YjhjNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e04b0fe84304fd6bea8d9ddf14896bf",
+      "statement": "测试只验证源码不验证产物：vitest 的 include 仅 src/**/*.test.ts，用例都通过相对路径导入 src 下的模块，没有任何用例加载 dist/index.js 或 dist/index.d.ts，因此 bun build 参数错误、external 漏配或声明与运行时不匹配时 check-types 与 test 仍全绿，只能用 npm pack --dry-run 或一条 import dist 产物的冒烟检查兜住。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L15-L17",
+          "version": "repo-lines-v1:sha256:0e4b2ed05bcc512932c0bf5d187b5a97eb56dc558c6fdaa16831bf140fda72ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzOGY0YzIwZjM0ZTNiMzA2NmU4NDRiNDRkNTdjY2I2MDQwMjZkMjQ3YTQ0NTE4MWM3MjhkYTFlNTFhYjczMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWUzMDk5M2Y5NTM3ZTc2OWViNzBkYzk0MDcxNjMwOGEwYzU1ZWU5ZDkyNmZiODQwMDlmNWVkNzU3OTU2OWI5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWNiMjIxMzAzN2RlMjc0NTZhNWNhYzMzNTgwNGY1ZTM3YjExNTg3ZGI3NGEwZWEwNjIyNzdjOTEzNWQ5NGJiMyJ9"
+        },
+        {
+          "resource": "repo://src/crypto.test.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:4dc72020cd65db34c7217d1d45eb693420c251f52a13c4cb67faf657548ed608:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MDNhNjRhNzkzYWM1ZGE0MWZiZTdiYjgzYTM2ODNiZWYzYzc1NTU3NTQwN2NlOGI1YThmMjM5YzMxMDE5NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMTFlNGMwZGFkZDEyYTBmZTIzZWQ0ZmU4N2NkMzU3ZTNiMTY4ZGI4YzIyNWM5ZDVhYjM4YjljY2E1M2MyYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZTM3MDFiYTRhNTdkYTM1NGQwMTVjNzFjZjRkZDgzZWMyZmI3ZGVhOWRhMTEyYjVmOWY3MmYxNjljY2E1NWEifQ"
+        },
+        {
+          "resource": "repo://vitest.config.ts#L3-L8",
+          "version": "repo-lines-v1:sha256:3b6a74a7b6ec0c5c70021cbcd2497c614ac5091e411da62dc39d3bbe51e96aa0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJjZWNiMTQ0YTQ2ZjVkY2YxMmE2MTY5ZmNlZWQ3Njk1ZTgyOTRiMDkwZGU3NmYzNjYxY2RkMDI0OTMwMDE0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQwMDBhMDFmOGY4MDhjMDY5OGMyOWEzM2MzNzNiZDcwYmZhZjM3ZWY3YjI2Mjc3MDEyNjZiMzY5ZDYwZTYyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_06c850aa1d2e42aa9dd2d7c7d2e03b11",
+      "statement": "keys 脚本（bun scripts/generate-keys.ts）向 stdout 打印 PLUGIN_SM2_KEY_ID、PLUGIN_SM2_PRIVATE_KEY、PLUGIN_SM2_PUBLIC_KEY、PLUGIN_PARAM_KEK、PLUGIN_PARAM_KEK_ID 的真实取值，其中私钥与 KEK 属服务端机密，任何文档或 PR 都不得回显；scripts 不在 files 白名单内，因此安装方拿不到该脚本，只能在源码仓库内运行，且它通过相对路径 import '../src/crypto' 复用源码而非 dist。",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L18-L18",
+          "version": "repo-lines-v1:sha256:466810504b3b894507b0f12d974a9067661a3f33d42b46ff37bd1a06b521419e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY2ODEwNTA0YjNiODk0NTA3YjBmMTJkOTc0YTkwNjc2NjFhM2YzM2Q0MmI0NmZmMzdiZDFhMDZiNTIxNDE5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY2ODEwNTA0YjNiODk0NTA3YjBmMTJkOTc0YTkwNjc2NjFhM2YzM2Q0MmI0NmZmMzdiZDFhMDZiNTIxNDE5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGU0YjJlZDA1YmNjNTEyOTMyYzBiZjVkMTg3YjVhOTdlYjU2ZGM1NThjNmZkYWExNjgzMWJmMTQwZmRhNzJhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU0ZmRmZGE3NzI4MTgyMzE2Nzg5NWRjMTcwYTg1N2E0OGMwZTJmYzIzMTViNmM2ZTcwNGIzYzE0OWQzNGMzMSJ9"
+        },
+        {
+          "resource": "repo://package.json#L36-L40",
+          "version": "repo-lines-v1:sha256:75f70bf5412957384ecc8cf85069213d875ea204368e8b3de18c1e9c53e7c0cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0NmMwYmYwMzk1MjgxYzBjZGI2YjhhZThiZTVjNGYwNjhlN2Q5NTk3MDlkMDhmNjRlZTA4NTgwZjA5OGRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdlZDFiMWY1MDE2NTg4ZGViZDVjNzFiYmE5ZmM3YWQyNmQ0MjhkMmEwMGE5MTY2OTVlZjNmNmFkODhlNDZlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ2NjJhNDMwYjcyOThkODI5MGViNjY1MmNjMjM2YTRhNjlkNGE1ZjViNGY3ZDE5M2M0MmE4ZDViZTY4YzgyNyJ9"
+        },
+        {
+          "resource": "repo://scripts/generate-keys.ts#L1-L24",
+          "version": "repo-lines-v1:sha256:5875b0a8718ac64d6ad501f56bab08170d77e249f6cea2a049f389f205347220:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZjkzYjVmODY0ODZhMDEwMTEyOWY2NGE5M2I2NjM2MDQ0NDQ1YjMzYTIxMTFhN2I0NTY0YjA5MGFlNjU4MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91827629a74a4469bee4baf80b9ff7e9",
+      "statement": "消费方按 scope 从 GitHub Packages 安装：README 要求 ~/.npmrc 显式写 @octanttech:registry=https://npm.pkg.github.com 与 _authToken，然后 bun add @octanttech/plugin-runtime-sdk@^1.0.0；缺少 scope 映射时请求会打到公共 npm 并得到 404 而不是私有包提示，且私有 registry 要求 token 具备读该组织包的权限。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L5-L12",
+          "version": "repo-lines-v1:sha256:0dfa3615eabcf525e326c8ad7c35768358018f8b4bb2de1e836b9c524fb5a775:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg2NzRjNmE4N2IzODJhOTIwNmIyOWE0NmFmNzUxNWQ3YmMyYmM3NjI3YjczY2FiNjZmODAyYjEzMjZiZWJiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjk0MmI2ODk0OTY3NjA5ZTNjOGJhNWNkZmU2M2M1Zjc3Mjc2NjAzNDNmOTVmNzlmNzgyNGJiOWZkZDFkZjc2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGFhOWIzMDY2YmUyYWNjMDc5MmVjOWQ2MmZlYWFkNTcyMmM0MmVhNjA3MjRkMGVjYTlhMjY3YzliZDk4MjVkZCJ9"
+        },
+        {
+          "resource": "repo://package.json#L41-L43",
+          "version": "repo-lines-v1:sha256:1d662a430b7298d8290eb6652cc236a4a69d4a5f5b4f7d193c42a8d5be68c827:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcwNWQwOTZjNWNhYzc1NDVlNGI1NjIwZWIxYWNjYjNkOGE2ZjRkY2RhYjAyZmQxNzYyZjM5N2UxZWU3Y2M1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzY3ZTM4YmZmYWM5NmQ0NGFhMTI2YTZmNDJmODUzMTlkZjMzYjg2NDYwNTU4NzhiNmVkZWU1YWUyOTJiYjFhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.5.2",
+    "at": "2026-11-18T07:40:41.930Z"
+  }
+}

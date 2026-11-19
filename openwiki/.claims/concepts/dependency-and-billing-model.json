@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7ea229b1331d462293e4fd0d826bd363b4a8994b19c0dcd2a564bb3b8b6df171",
+  "claims": [
+    {
+      "id": "claim_5c6a1e60cf4a4885a31317cce65b2f9f",
+      "statement": "依赖声明在两代 manifest 中共用 pluginDependencySchema：id 匹配 /^[a-z0-9][a-z0-9._-]*$/，version 必须是合法 semver 范围，optional 可选，单插件最多 32 条，且父级 superRefine 禁止依赖自己与重复依赖 id。",
+      "evidence": [
+        {
+          "resource": "repo://src/manifest.ts#L141-L141",
+          "version": "repo-lines-v1:sha256:1065953b0bee0c05a22460b1bc6ff0afd46cbe30872bcdb005f7d9f76b695c9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA2NTk1M2IwYmVlMGMwNWEyMjQ2MGIxYmM2ZmYwYWZkNDZjYmUzMDg3MmJjZGIwMDVmN2Q5Zjc2YjY5NWM5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA2NTk1M2IwYmVlMGMwNWEyMjQ2MGIxYmM2ZmYwYWZkNDZjYmUzMDg3MmJjZGIwMDVmN2Q5Zjc2YjY5NWM5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzY4ODIyMjMxMzk4NjllMTFiMjdhYTkxMTY1ZGVlZjAxZmMzZjk2NjUwNDYwMDU0YjcyZDZhN2Y1MmQzYmJkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDcwMmYwYWM1MDYxOGM2ZjVjNWYwNmY2NDFmN2ZiZWE5NmFmZjJkYmIwYjYzZmNmNTRhZjMzZmIxOWRmMDY5NiJ9"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L212-L226",
+          "version": "repo-lines-v1:sha256:3abcf9e0c3767c131f88aa1240aae4992056edba307288933443701043988bf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3YTBmZmZlNGY0NzYzOWZlNzBlZjhkOTQxN2Q0MjkxYzIwOWQwZDg4ZWUzMGZhOWVkODg1OTM5M2E2MTFhYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjMjYxYjNjMmNmMWNiNjYxNGEyZDhjMjkzOTc4YjY0MGQ3YzE3YWFkNjMxYjEzNzRhZTgzYzk1NDNhNzMwM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYmM1YTc2NDA4Yjk1YTY1NjhhYTJlYmUzNWU5YmJiMjY2MzVkMTQzYjM1YjA4ZjcxZmViMWQzMWU5ODRiYTUifQ"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L28-L35",
+          "version": "repo-lines-v1:sha256:93786c49278d72c4c79b32ac302a43a4e7a1846a354d88adf2d299cea094aff1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIwZDA4NzNlY2UzNDA3NTBhNGNkMmExZTc3ZjBhNTY5NTYxMWEyYTE4NzNhNjdmODliNWFmYmNjNzYyNWM2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzEyMTU1YzY0ZjhlYjJjZWJhN2QwZTlmODE5MGJhZjhjYWY5N2NhMGE5YjUzOWViZjdiOTk1MmE3YWExY2E3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZjODllYTExMTdmNWNiOWQ3NWRjZjgyODU5MDg4ZTRkNWFhZDNlMWE0ZWVlMzRmOGIyNTUwYzE3YjQ0YWMwNCJ9"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L460-L473",
+          "version": "repo-lines-v1:sha256:beb14d27a51cb0b2fb0eeb1e03c67cfc246986486fb8dc413169c495e71657c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZDhhZDY4MmNhMGFmYjA0OWUxZTFkZTk1ZDM4ZGM3Zjg1M2Q0OGFkNjhlOWJjZTNlMmIwYTZmNmViOTg4ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMjU1Njk4OTBiNTNjY2M3MTBhNTUzNmUyYmIxNTllMDFjYjM0Yzg0ODRlZDA0MTM2MTk0NzRiZDUxNTA3NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmZTI1MGI4MDgwYzYzMTg2YTcxYjFmYjc1YWQ0OTcxNDc3NzY5MGU3NTU3MTQ1NjIwNWFlMjM0MmRhMzE4MzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd714c83514c43ada7a0d09b3705ca7d",
+      "statement": "licenseType 与 priceCents 不在 manifest 中，只作为目录侧数据出现在 CatalogPlugin 上；v4 manifest 的 pricing 仅声明 model: free|paid 与备注，没有金额字段，因此授权类型与定价由平台目录而非插件作者决定。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.ts#L15-L28",
+          "version": "repo-lines-v1:sha256:857b2dd5cee2dc640aa2561e0b1b9d3864b07788d3bc91dbe6923ff1db63bfe0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MzJmZDE1MDEzZDhlZjNiZGQxNDQ1OTQ0NjU5YTZmYmEyMjk4NzFjNWFjYjkzNDFjNjVmNWQ2Y2M1MDExNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MjBhNTU3OGUzMjBhMzAzYmJlNmU5YzIxYjY2MTEzMGVhM2Y3ODkzYzQ5MDQ4MjY3OTU3NmI2MDNjMDlkMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YjU1MTk1OGU1ZTg3NzMwNTY5Y2E0Y2I5N2Y4ODhjY2EzNGM1YTNiZDgyZWYwZjcyYTYzNmIwNjUzYjg2MzIifQ"
+        },
+        {
+          "resource": "repo://src/manifest.ts#L410-L416",
+          "version": "repo-lines-v1:sha256:c5a3313f0802f37616d5acac7e3906add44e9bd2d404f3470d892e8310f78087:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY5NmQ5ZDUwODBkODdlNDNlMWM5OTY4NzhjYmU5M2RkMmZjOTUyMTM4NzhjYTM5YTcxYjhmM2ZjOGIxN2ZkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0ZWI5YWI5YTNhNzNiMjcxMTczMDI0ZTRlYTc0MGEzNzg1MjhmZDI0OTAwM2EwMGExZGE2ZWZmZDA2NjI4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU1YjRiMjE3MDE0YjhhOWI2YjU5MjkxNzFmNDMxNWI3NWMzZWY5NDMzODdiNGNlZWJmZTc0NWE5YWYzMThlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQ5MDcwZTgzZTlhYjU4YWY5ZWM5Mjk0NGFhNzllNTNlMjExZDNkMDliM2I0NDYyMGEwYzc4YTU4YTBmYmIxYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_63440c6caf134a22a25a86eb59504887",
+      "statement": "resolveDependencyGraph 是纯计算入口：目录数据全部经注入的 CatalogLookup 获取，不访问网络或文件系统、不写 lock 文件、不执行扣费，只返回 order / lock / billing / warnings。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.ts#L283-L295",
+          "version": "repo-lines-v1:sha256:ecc4cca9abc1e33c5904fbc8ee9a352367ea0b835f4852f7afddcfb81b930015:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YmZlNTJhN2U1NzhjMzRmM2Q4NjEwYmIwMWUzOWJlYjJjOGI5YzY1OTUwNTk0NTA5YzA5MjdlYmY1NTMxMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjM2EyMDc3NGQ1YzJiYjRjNzkwYzE4ODkwYTljNDk0Y2NiNTEwZmM4ZThjMDllYzc0NTE5YmMxNjRmYzc4NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMTM5ZDhhNGVkOWJiZmVmN2U2ZTM2MWY5ODdhMjRiMDU4NzE4MDcyYmJhNWIxOTg1Zjc0NzNkZWQ2Y2M0MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L30-L30",
+          "version": "repo-lines-v1:sha256:217eeb797661cb63938ca008499cae4da87cc9309377e64556cc612647def75c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE3ZWViNzk3NjYxY2I2MzkzOGNhMDA4NDk5Y2FlNGRhODdjYzkzMDkzNzdlNjQ1NTZjYzYxMjY0N2RlZjc1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE3ZWViNzk3NjYxY2I2MzkzOGNhMDA4NDk5Y2FlNGRhODdjYzkzMDkzNzdlNjQ1NTZjYzYxMjY0N2RlZjc1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmUzZTdhMjg0NjRkMTAyY2YyYmEzOTBmNmY0NDJiN2EwZDAzZDY2YWVlM2IyZTE1MmNlZjdmNDU5ZjkyM2E5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWE4NjBjYTA1M2JiM2YzYTZjMGNlYTAxMjA2NzdmNzcxMDZiNjJjNWMyZTVjMWQwYmFlMTYyNjE2ZGI4MDVmYyJ9"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L90-L99",
+          "version": "repo-lines-v1:sha256:cad364eaead73e8ae15b9e86be5d1c52cc754366c341bd5e039c95e8129acbe8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYWJhYmU5YThmNGI5OTg0NzcxNjU1ZmIxYmExOGZlNjYzYjQ4NmE0ODYzOTMyYzUzNjBkNzRkMTJiZGQ2ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZTA5NmUyYWQwOWU0NGY3YjRjMjI4NDczY2M4ODIyNzk0MjU3YjE0MDdiMjZjZDUzNGQxZTcwZTE1YmFjMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNWMwODEwMDVhYTU0OTBhMDk1ZGQzNjBmMWE4NmU4YzBmMDQyN2Q5Njg4NWE0YjBmOTkzNDBhZTcwNjMzNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MGEyYjhiN2M3MjMyZDYyYzIzZmU0ODQ0ZWQ4NTFkOGNmNDY3M2MzMjVhODUzMDdmMTVkZDQ1N2ZhMzEyMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac014f8219be48c5bbe05ff607f5602e",
+      "statement": "版本选择用 BFS 队列，首次遇到插件时对该插件的全部版本做 maxSatisfying 取满足范围的最高版本，并按「被选中版本」的 dependencies 展开子依赖，因此同一插件的不同版本可以声明不同的子依赖。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.test.ts#L31-L49",
+          "version": "repo-lines-v1:sha256:2cdab881fa64900df383bbb9917a99446f076f7bc13a460906c30521cd58c2bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYmFlNDUzNjFmYmE4ZmE5ZWEyOGU1MTk4MWQ4YTBiMWVlZmE5OThjZGExZDIwOTUwMzJkMjIzNzc2ZGFmZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4N2EwYjViMTQxZmZkZjdjYTczOTMxNGQ1OGE3MjVkOWI2YTE1OTgyNmU5ZGI3NjcwZTZiZWNjYjU5NGE2NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NDg3NGEyZjg0YzU4MjhlOTMyZjExMDQ1NDg0N2RjNGZjYThkNjA2M2JlMjYzYzQ4MGMzYWU1NzY1OTM0ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzN2U4OTU1ODQ0OWQyM2U5MDFiOWY0MWQyNWYyMmIxM2UxZTIzZjY4NjRjOTEyZWEzMDlkYzQ0NWEzYWM2MGMifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L109-L199",
+          "version": "repo-lines-v1:sha256:39ff9f0356da833901ab6ef6cc46442e0b736fa6583969f8f62403cd5b30f4a1:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNzY3MDBmOGU4ZDZjM2I5NmY1NGY4NmVkOWM0ZDRlOTY4MjM4YTUyMTU4YjI3MGVlYzUzNzM4YjllOTA1YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZjkwZDVkMjE1YzgzNzY2ZDhjNDM1ZGY5NWU5YTQxMWZjMmQ5OTc1Mjc4ZTkwYjBiMzAxMWI2MzQwZTU1ZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2ZWRhNTJmZGU2NDE4NzY4ODI3ODE4NDA1ZWNmYTljOTE1OGNlNmI2M2ExM2IwNTFiZTQxODYzNzU4M2NiMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkNDRjNjgxN2M1ZDk0YmZlNDViMTYzYjY3ODE1Zjc0MGJkNWIxNmQ2ZWRmYTRmMDNjY2M3NWUxNDRiNDAzZjEifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L201-L212",
+          "version": "repo-lines-v1:sha256:f432889e9f0573591a6afaed460c71e09629b53ec775944fe3ce0ad127ffbaa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZmY3YTM4ZWIxMGJlMGVmMjMwYjBiNWNkYTViNzViYjIyZWVjYjU1ZjhhMzA4OTlkYWUzY2M5OGUwOGQzYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMDI3Y2YyOGFmZDlmZTkxNmM4ZThkYTYxOWE3YzZlZDhmZmZlZmNiODg1YjZhYzM5YmM4ZmQ4MjRkZDVmNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1M2ExMzRiNzNkYmQ3ZjNlZGI3MGY3MDkxZjBjZjBhOWQ2NGNkNTk3NTkxMTYzYmJmODQ4MjdhYTk5M2UxOWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7584f2f763164b0186a30213e159eacf",
+      "statement": "同一插件只保留一个版本：已选版本满足新范围时仅追加约束；不满足时在全部版本中筛出同时满足所有累积范围的最高版本，筛不出则返回 version_conflict 并在 detail.ranges 列出冲突范围。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.test.ts#L120-L138",
+          "version": "repo-lines-v1:sha256:3f580985b42c5166a52c62b5b369934ca404ebe61a6446a8bed9cf605502557f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MTNkMWFlNjViODdjNTI2MjFhNjc0NDYzNDlkY2U3NWM1ZDJjODkzN2IwYTcyMzlhM2RkZjQ0MTk2M2FhZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MmUwN2FmMTdhNjY1MTlkZGMyMTE0MTY1Y2Y3ZWMxNzhjMmZiYjcyODIzY2YwMWRiYTU1N2VkYjQ5Yjk1ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMWVlM2JhZDRlNTlhYjZiNzEyMWRiZDcxNzIwNDIyNjZjZjMzZDRiOTM2MDgyZjNjNWRhNTdiY2YzOGM0YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1YmMzYmEyY2RhMzQwOTg1NmQyZWE2NjcwMDcyNGU5OTE0YWMxY2Q0ZGIwYzExODYyNDY0NjdlMjBlOTU3OTgifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L151-L175",
+          "version": "repo-lines-v1:sha256:be0fb88bb6b643e29914fa3b927e6716ec48210898b8afa6cdeacd00d2dd2353:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MzFkZmQ2MjEwNmQ5NWJmZjNhMGViMjIxODczNTZiMzE5NjNiMTliN2QyM2UyY2NmZjBkYWM2MmI4MGRlMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YTZmYzIwMzM0MjkzMTBlNDUwOTg4OGQ5MzZjNDlkMDNmZTdmMWIzOTg1ZWMzOWQ3NzNmOWU2YmRlMjU1MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMjljZTI0OThhNTdjN2JlY2Q5YWE0YTMyYjE2OWZhMjFlZGRiODlkNjFlM2I1MWU2MWYyNmEyNTMwNzQxZGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6feb2779d2994c6e95f31a27e6bd2b2b",
+      "statement": "可选依赖只在「插件不存在」与「没有匹配版本」两种情形降级为 warnings 并跳过；非法 semver 范围即使 optional 也整体失败 invalid_range，因为范围校验排在 optional 判断之前。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.test.ts#L155-L164",
+          "version": "repo-lines-v1:sha256:2f25e88ebfc4e2a4ed6658c0605a278abbcaacd2c61ab10542272aabba3a6639:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NzMyOGM3ZWQ1YzU3ZGM3NWU3Y2I1NTVkMzA3OTVjNGQ4OTE5M2Q2ZGZmYTMzZDhiZWZmZTYzMzgyNjQzNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOWViMjBlMTEyMGJmYTQ4ZDliZGNiZjg1MjllNjFmM2VkZDk3YTBiMTNlZDlhMzVjNDlkZDcxZmIwMWEyZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2MTRkYzA5ZmE5N2QxMzBkYzZiZThhNjg2YWY1OTU4YjA5OWNiMzc2ODYxMWNkMDVlYjE3YjI0YThjMWU1NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxNTZhYWM5ZGNhODUwMjA2ZDY1N2JkOTI3OGJiNGVkMDE2NDU1NmMzYjYyYTRlNzU3MTBmZDlhNDNiZDMxZmEifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L129-L148",
+          "version": "repo-lines-v1:sha256:d49824bbcf1f2e5ea094bd09c870f271797d012efebcd8368119a0ef472844d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDM1MDU3ZWIyNDRjOTdkZGYzNzU4MmUwMmMwOTcyNTZkNWRhZjBmZTNiNzMwNDFkYzA5Yjk3MTVkZmJiODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2NmQzMTgwNTc4YmIzODY2NDUwZWUwOWFkYjkyZmNmMDE1OWJiMGViMWM4YzhmODE5YWIwMjFlODAzNDA4ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1YmYyMTZkNmYzOGNhN2E1YTk2YjE4N2UwMzk4Y2JjZTNkMGQxMDZhMTM5YmE0YzljNWE5YjI4MTBhMTJlZTEifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L176-L181",
+          "version": "repo-lines-v1:sha256:0d21bf7f02bbfa74d50cc89407a28790f4d36127babcecd7819fbff82c6f6849:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVkMjdlZjI5YmMzYjM0NDJlNmQ4YmJiNjExYzU3MTQzY2UzN2RjOTNlMmQ0Yzg1YmQ2MjFmMDQ0YzVhODdjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4MDZmMTU1YzVhYzFhZTI3MjJjYTA2ZjJhYzljYWRjYjg4MWI5MTIzY2I2MjRhM2MxMDQ3NWI0NDQ5ZGMyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNjMzYwNWY1N2I0MWNjM2QyNzNmZTViZmUzNDNjYTc3NmVmOTdjYjEyMzc2ZjM4OGRjZGZmNjBkOWJiYmQ1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZiNzkxMGRjOTM5YTFlMTVlYzgzODE4ZTM1NGQ0MjU4YWZlZTM4ZjUxOGI5NGI4OGE1ZWI4MzE3ZWUzZmQ5ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_90e1531992e64af3b5800e826f225bc5",
+      "statement": "解析设有两道上限：maxDepth 默认 8，出队时 item.depth > maxDepth（根为 depth 0）即返回 limit；maxNodes 默认 64，统计去重后的插件数，超过即返回 limit。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.test.ts#L167-L182",
+          "version": "repo-lines-v1:sha256:7d978f26f35635d5b81af68f5b44bd5b20a07b8b72d06665b3aae120b36551a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2NmVmZmQxNDMyMTFjZTA5OTdmZThjNjFjYTM3MmE5NzIyMjA1Zjk2NDIwNjA4Mzc4NGY3ZmNjMzVjZjcyOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwZTUyZTNhMWMwNGVkYzcwODVjZDk1NzE4ZGZiZDliYTM1ZThjOTJhZjNiYjg0ZDA1ZjI0ZTUxZjNhZGYyNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L119-L128",
+          "version": "repo-lines-v1:sha256:e97c36123b12cd6fe0123cc6ec0a577042ff221c559447b0b3a814cdecb870ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMWRlNDcxN2ZjNzE3NjQzNjY5NzYxZGZjMTczZGE2YTViYTBhMDEyODE2MzQ3MjY4Yzc2MGJkNzA4NTc2OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhYTg0ZWI2YzhiNzg1YWQ5YzQ5ZjUyYjczZjcxOThiNjlhYzMxODdiY2FkMGIyOTI5NWQ1YzM3MTUwZmVlNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlYzUyYzI2YTk2ZDQxZGQzNTQxN2UzNmQxMTBiODQ0YWFkYzFmZGU1OWQ1YTI2MTgwYzMxYjQ1NGY5ODI1Y2UifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L191-L198",
+          "version": "repo-lines-v1:sha256:c53409d5b04a12e23a6da48411bf50eff2b4b93e023542eb2203c857c6fac17d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y3ZDkxMDJlYTUyYTgxMGI2NzIwZTY5YzliOWQ4OWVmNTBkOTBhMDk5MDFkYmY2ZTM4NTg5NmM0MTc0ZGQ4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWU2MDZmOWEwMDE1MDBmMzllM2ZkMGYwODFhZDZmZGU4YWQ0YjBkMDJhMzczNWMwZDk1NmYzMmE0NDE4YTE1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ViZTdhZjU1MWZmOTNhOWNlNjdmZTVkN2U0MzgyNTNmYzNkMWFmMGM2ZTU2NGQ3NzA2MDJlNDNkZTJkZjI5NyJ9"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L95-L96",
+          "version": "repo-lines-v1:sha256:24d1ce2bb049c2edea289b176bad81763cd8c841064605d1dba8f4281ddc3390:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkyMjY4MzhiYjE2YTBjMjQ2ZWQ3ZjdiNzQ3MWRmMzlkNzdjZTM3NGRiMDk2YmIwNTdiMzIyNTIxZDlmYTE5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YyZGQzZTFmOGVjZWE1M2VlZGQ2YjQyM2Y1NzZjNGY2NDgzM2I3YTRiN2E0ZTFmODYxOGU5NDJiZTQ3YzBmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRjNDA2NjM1Mjc5ZTdhNWE4MmMzOTRiMjU4ZjcwMDE1MTUyNzBiNmIwOGIyMzBhMmM1NjBjMjc0MDY4NDc5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk1NWE2OGFiMmUzNDFmNDk3YTQ1ZGE0MzFjYjg5MmRlZDYyODkyY2I4YzAzYjMxNDQ1YTViNjM0NTc3NmVmMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7baad6a553d3470495bfa8d077735d65",
+      "statement": "环检测与拓扑排序都在版本全部确定之后进行：先按 chosen 构造最终图，再用 visiting/done 三色 DFS 后序 push，因此 order 中依赖在先、主插件在后，发现环则返回 cycle 并给出 a → b → a 形式的路径。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.test.ts#L99-L118",
+          "version": "repo-lines-v1:sha256:06d57ddb4cf2adf6a20a365f64a5baea3d5f5f95f63662a7f592e8a2b11569a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMjMxNjRhNTZhMzhjZjBjMzRiZDk3YjExN2Q3YWI3OWM1YmQ3NTMxMTU2OTU2ZDU1ZjJiMzU1ZWY0N2Q2YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOGEzYzVmZjA4ZGQ3OTYwMDllNjFlNjY1NzU2YzVhNTY3YTkyYTUxZTg2NGQ1MzkxOTE1NzcxNDZjNGRlMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNGEwOTMzNjYzZjgzMjIzMGI0NTZhMGZkMDNhYmMxYWE1MzliZWI2ODgwZDEzYjhmY2Y5MmRmOTUwNGNhM2YifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L216-L251",
+          "version": "repo-lines-v1:sha256:7858202e006b825c0e6b7315f5c53cf5695cdcd1aee6484c708540e74fe0685b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkODgzOTRhYTM0MTg5MjQzMTk5NTI2ZTQwMDBkYWE2M2Q0NTRjYTdkODU2OWNlOTBiYTJhZTBmMWM2NzZhMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1M2ExMzRiNzNkYmQ3ZjNlZGI3MGY3MDkxZjBjZjBhOWQ2NGNkNTk3NTkxMTYzYmJmODQ4MjdhYTk5M2UxOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZTRmZDEyYmNkMWFlOTBlMGIwOTViYjgyMjEyYTViNDI3MTkwMjk2YTZlMWNlYjU1ZmEwZTVjMzc2NDZjNjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34999d5f48074ec8abe67a304b32f821",
+      "statement": "ResolvedNode.depth 在拓扑排序后按主插件可达路径重新回填为最短路径长度（用于 UI 展示），不可从主插件到达的节点 depth 保持构造时的 0。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.ts#L252-L261",
+          "version": "repo-lines-v1:sha256:2fdad683b538827523fe9a57a41bb87573328d35e63fcfe0ec2763907362fd2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MGZlMTNjZmM2N2EwMDA0YWQ2YTJjNmU4M2U0ODE3ODY3YTc3MjU3Y2MzODk4ZWZkZmRhYWZlYTczNTdjMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMjc5N2E3NWQwMjY2M2VlNDY3ZjIxNGIxY2Y2ZDYzODFiZjk3YWRiOTlkOGYyYWRlMDYyNmQ3OGM0YTRhYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4Yjg1YTI2ZTgxMzJlYmQ1MTM2NDQ1MGM5NDIwYTU2N2FkZGM4ODg3NzY2M2RjMDY0ODEwZDUwNGU2ZjljNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5MzA5NmZmMTFmMmFhMmZmYWIyMTAxOTdhZmM3MThhMmQ2NjQzYTcyZDk3N2YxOTkyODY5MTc3OTRjNDhhMzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dceae81aae584009ae66821c1973d7bb",
+      "statement": "lock 是 order 上 pluginId 到精确版本的映射，包含主插件自身，作为「范围 → 精确版本」的可复现安装快照。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.test.ts#L45-L49",
+          "version": "repo-lines-v1:sha256:93524292e603ac0e7f3e54248857d0ec48d11d3cb44e345bf30b94bfe9ddf030:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlkNDQ0MzI3ZDZlMmIxNTNjODA2NGNmZjViNTVhNmUxZjhhMTNiMGI5MWNmODBmNmE0MjNlOTg5YWRjNDMzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg3YTBiNWIxNDFmZmRmN2NhNzM5MzE0ZDU4YTcyNWQ5YjZhMTU5ODI2ZTlkYjc2NzBlNmJlY2NiNTk0YTY2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTU1NWZlNDk0YmQ1NDE3NjA4MGViY2IxMGQzOTg5MGFlZTIzOThmNzk0NGQ0ZWIzZmUxNjE1MmFlMGU1OTU4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTM3ZTg5NTU4NDQ5ZDIzZTkwMWI5ZjQxZDI1ZjIyYjEzZTFlMjNmNjg2NGM5MTJlYTMwOWRjNDQ1YTNhYzYwYyJ9"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L283-L286",
+          "version": "repo-lines-v1:sha256:d8d40c54c2e23e87040e51c76775dc13cbb4cdeca9f03a8cc747338791733035:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTViZmU1MmE3ZTU3OGMzNGYzZDg2MTBiYjAxZTM5YmViMmM4YjljNjU5NTA1OTQ1MDljMDkyN2ViZjU1MzEyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNjMGQxZDg1MTllMjY0OGExMDJlMTY4NGY0ZWU3ZWU3ODFhZGE0YzVjNmFmNmFmMzZhNjY3MDliNjgxNjgyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGMxMzlkOGE0ZWQ5YmJmZWY3ZTZlMzYxZjk4N2EyNGIwNTg3MTgwNzJiYmE1YjE5ODVmNzQ3M2RlZDZjYzQyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDkyYjEwODExZWQxMTYyZThmODgyMTc5OWNiMGM2NGZmYmZlZmUwNWI5MjUwOGRmZTRjYWJmNzJmN2FmNDhhNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f1180f3cfee4ab88394479c4193e3ca",
+      "statement": "计费把 order 拆成 principal 与 dependencies 两部分，每行标记 owned（是否在 ownedPluginIds 中）与 isPrincipal，totalCents 等于所有未拥有行 priceCents 之和，currency 硬编码为 CNY；金额只由 priceCents 决定而不看 licenseType，因此目录里填了非 0 价格的免费插件同样会被收费。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.test.ts#L54-L78",
+          "version": "repo-lines-v1:sha256:1e77032c566237cabe3a9a696f2f2c0a3fd8ce53cafac3ba82d4461746d75470:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZjZhYzFhZjg1YjdhYzFiMmZhMGI5NDgyMjRlZjU0NjQ3YTAyZTY3MTU0ODRmYTllZDMwZTA5NzViYWY3M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxY2JlZjRmYjdjNDU4NTBlYTNlNTQyNzQ2ZTUwZjM2MjlmOTVhZGNkNjdhY2FlYjlmMDRkMTAzN2QwMmY2ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlYjg5NDJkNmUwYzViMzYxMjIyN2YxYTEzNzVhZGM0YjQyM2I1NDcyYWM2OTE2NzdhZGY0MWMwOGJhZDhmN2EifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L263-L277",
+          "version": "repo-lines-v1:sha256:f223f2ef00c45b593e3e371b338fe15803adb1a3502f39f814048bbf3308a01e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiY2UzN2FkOTM3MzM2MjI1ZDg0MTFmYzcwN2Y3NDMwOGZmZGU0ZjBlNGIwMTYzNjc2MjlhYTA4MDZkZDgzYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyNmE4ZDE2NmQxNDVhYWM5YzI2YTM4YzI1NGNiZjBmMTkzMGE4MTNlYjM3MDE2ZGU4YTljNzBlYzRjYjNmOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMmU1NGU5OGJmZTNjYTA4MmQ5YzYwOGU2NjQ1YzZjNjIzNDBmNDNkY2QwZTA1MzUxNzVkZDk1ZWJiYzkzZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhZjZkMmIxNmE3YjU5NjU1MmU3YzRhY2I0YWQ5Yzg5M2EwYmZjNjljNjZmY2UzYjc1NTg5OWMwZjBiMDVkY2YifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L287-L288",
+          "version": "repo-lines-v1:sha256:9496d4abd362c7deb1a1285c425e74bb3f1e5f5441f859be688deb00c34dc24f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQxODQ1MzgwYWY0ODE0ODg5Nzc1NWU1YzgwNDc2MDU2NTI4OTQyNjcwMWFhNzUzOGY3MmFmM2QyZmFjMGU0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMzMWYyYjk2OTVhY2MyNDQzZDYxOWU4YzU3MDI4OTEwMzRjNjE0NzIzZDc0MjY3ZTcyNzZlNTE2ZTY0OTdlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M2OGRkOTBhNDM2M2Y4YmJkYmI0OWYwZWEwMGIxMWE0ODgwMGFkNmFkZDA2ODhiM2Q4NTRjMzY5YjY0ZDkzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ3ODE1Mzk0YjlmYzg0OGI3MGI2ZmRjYWZmNTliYmE5Mzc2N2M0MThiMDZlMzJmOWIxNmE3YjcxZjM5MjEzMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_43113784176e4767882b8a757e5091b1",
+      "statement": "perInstallConsumption 为 order 中每个 licenseType === 'install_pack' 的节点（含主插件、含已拥有者）记录 1 次消耗，SDK 只返回清单，扣减与余量校验由调用方完成。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.test.ts#L80-L97",
+          "version": "repo-lines-v1:sha256:7741bcee99640bf3b409146a1c59e5801c27ad1fae6e92ec04963c0d08757b28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMmFjZTU1Njc4MTQ3MzVhZmVhMjU2NDk0ZGRkNGFiODA5Yzk3M2RiYTcxYjk4NWY3MDBkMGE5MzIxMDE2MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOGEzYzVmZjA4ZGQ3OTYwMDllNjFlNjY1NzU2YzVhNTY3YTkyYTUxZTg2NGQ1MzkxOTE1NzcxNDZjNGRlMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3YzYyMjQ2ZGQxNjYxMjUyNWYzN2JjOWJkZjk2YmM3MTI0ZDRiNDAyOGNkOTk4ZTYzN2YzMzk3NjVmNGM1MmUifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L10-L10",
+          "version": "repo-lines-v1:sha256:5807f220fb7d1980f8d3297e36a3acf36822ba8d3929ef7b86bdfc393b7782de:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgwN2YyMjBmYjdkMTk4MGY4ZDMyOTdlMzZhM2FjZjM2ODIyYmE4ZDM5MjllZjdiODZiZGZjMzkzYjc3ODJkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgwN2YyMjBmYjdkMTk4MGY4ZDMyOTdlMzZhM2FjZjM2ODIyYmE4ZDM5MjllZjdiODZiZGZjMzkzYjc3ODJkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzIzYzI2MGZiYzdhYjVkYzYxMTBjNDE4YTk0NjJmZWRmNzI4OTYxMjk1YjliYjEyYmVlYjI0NDViZjYyYmYyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTkwZTA0OTRhODgzYTg5OWQ5ZGFmMzg5OWUzMDRjMjgyYzg3YTIwNGZkOTc3YzdiMmEwOGQ5YTQ1ZTJmZTNjMiJ9"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L278-L281",
+          "version": "repo-lines-v1:sha256:e3b78c07f1eccb1dfdaecebe92ef2be6f4d0626816de12eeed3f68774f83f477:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIzOGFjMTBiNDI2ODExYWY2MDdkMTRiYzcxNjdmOTUwMGMxNDVkMzllMWZhOWE2ZDdiZGQ2ZGFiMzk3Mzc5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQ4MDE2ZWJhNjgyNGQ5NjJiM2EzNzNhMjU5NWJmOGJhOTNhYmNjOTViOTMyZjhlNGFlZTM0Y2EwOTIxMDFjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU3MmEzNDM2M2YxMDVhYTNiOWMxNzYyNjMwODViMmZlODVlZDJkMmNjMmNmNjA5MGY3M2UxNzg0ZTFjYzFmMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5774be874ed4aea8efdd23021ef23d2",
+      "statement": "解析失败返回封闭的 6 值 code 联合（not_found / invalid_range / no_matching_version / version_conflict / cycle / limit）且不返回任何部分 order、lock 或 billing，调用方无法先安装可解析的部分。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.ts#L119-L148",
+          "version": "repo-lines-v1:sha256:935b85b5495d2666c69dad7b722ae8dd7f6bd74e976f60421bb6a8919bb9250b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMWRlNDcxN2ZjNzE3NjQzNjY5NzYxZGZjMTczZGE2YTViYTBhMDEyODE2MzQ3MjY4Yzc2MGJkNzA4NTc2OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhYTg0ZWI2YzhiNzg1YWQ5YzQ5ZjUyYjczZjcxOThiNjlhYzMxODdiY2FkMGIyOTI5NWQ1YzM3MTUwZmVlNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1YmYyMTZkNmYzOGNhN2E1YTk2YjE4N2UwMzk4Y2JjZTNkMGQxMDZhMTM5YmE0YzljNWE5YjI4MTBhMTJlZTEifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L61-L81",
+          "version": "repo-lines-v1:sha256:48b09175939461d73b45680cd6ac785415b0c0132ccbfd782099234c04c8ac92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYjRhMTQ2OWQzODMyNDkxNzUzZDMwZTVlMGU4YzZiMmIxZjk4Y2Q3ZmJkYzkwZTk4MDk2MzNlMjNhNmEyMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDYyYzAxMWQzNDEwYTIwYWUyZDVmZmVkZWU4YjkyYzEzNmEwYjk2MzEwZjBkNTQ1NjRlMjcyNjIwZTU3ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMmRkYzI0NGE3NWUwOTNhZWY1NjNlZGI1ODBjNTVmODMyMWE4ZTkyMGMxMDhkYTBhMWQwMWYyNGU2ZTllODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNmVkMWU3NTQzYzllNWFmZTUzM2RlMzM5OWY0N2IzZmY4NjE5OTAxNTUyYWFkNzJlZWQxYTM2M2Q4NzFmMTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c80207a09244e02929afa979d1e1491",
+      "statement": "版本冲突重选到更低版本时，解析器只追加新版本的子依赖，不清理旧版本已入队的子节点，因此被替换版本的孤儿依赖仍会进入 order、lock 与 billing；该成功重选路径在 dependencies.test.ts 中没有覆盖。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.test.ts#L120-L165",
+          "version": "repo-lines-v1:sha256:1707bd14064388f30763e7113456c7cd992a283a9c375097d5e12c3e984045e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MTNkMWFlNjViODdjNTI2MjFhNjc0NDYzNDlkY2U3NWM1ZDJjODkzN2IwYTcyMzlhM2RkZjQ0MTk2M2FhZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzM0OTJkODk0NmIxZDBmOWQ5YzA0YjcwNGE5MjBmMjRmODllZjdjN2Y3MzExYTg1OTlkMTBjN2Y2MzU4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMWVlM2JhZDRlNTlhYjZiNzEyMWRiZDcxNzIwNDIyNjZjZjMzZDRiOTM2MDgyZjNjNWRhNTdiY2YzOGM0YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiOTgzZmU2NDZhYTNkZGRmOGUzODhlNjcyOTcwMWQ4MGI3NzNmZDVkNGU3YzYyNzYyNTM3MGUxYzc0MzU3NjAifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L151-L175",
+          "version": "repo-lines-v1:sha256:be0fb88bb6b643e29914fa3b927e6716ec48210898b8afa6cdeacd00d2dd2353:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MzFkZmQ2MjEwNmQ5NWJmZjNhMGViMjIxODczNTZiMzE5NjNiMTliN2QyM2UyY2NmZjBkYWM2MmI4MGRlMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YTZmYzIwMzM0MjkzMTBlNDUwOTg4OGQ5MzZjNDlkMDNmZTdmMWIzOTg1ZWMzOWQ3NzNmOWU2YmRlMjU1MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMjljZTI0OThhNTdjN2JlY2Q5YWE0YTMyYjE2OWZhMjFlZGRiODlkNjFlM2I1MWU2MWYyNmEyNTMwNzQxZGYifQ"
+        },
+        {
+          "resource": "repo://src/dependencies.ts#L201-L212",
+          "version": "repo-lines-v1:sha256:f432889e9f0573591a6afaed460c71e09629b53ec775944fe3ce0ad127ffbaa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZmY3YTM4ZWIxMGJlMGVmMjMwYjBiNWNkYTViNzViYjIyZWVjYjU1ZjhhMzA4OTlkYWUzY2M5OGUwOGQzYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMDI3Y2YyOGFmZDlmZTkxNmM4ZThkYTYxOWE3YzZlZDhmZmZlZmNiODg1YjZhYzM5YmM4ZmQ4MjRkZDVmNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1M2ExMzRiNzNkYmQ3ZjNlZGI3MGY3MDkxZjBjZjBhOWQ2NGNkNTk3NTkxMTYzYmJmODQ4MjdhYTk5M2UxOWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4f96c81b5f5459bb220243bfdc03719",
+      "statement": "version_conflict 的范围列表会把当前范围重复一次（ranges 已 push 过 item.range，之后又拼 [...ranges, item.range]），且重选分支末尾有两个连续 continue，第二个不可达。",
+      "evidence": [
+        {
+          "resource": "repo://src/dependencies.ts#L151-L174",
+          "version": "repo-lines-v1:sha256:84c49812e57a83a1b284492fe2f743c3250f50bbf9ce5038554da006f72ceefe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MzFkZmQ2MjEwNmQ5NWJmZjNhMGViMjIxODczNTZiMzE5NjNiMTliN2QyM2UyY2NmZjBkYWM2MmI4MGRlMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMTNjMzkyNDU2NjExZGYyMzg5Mzg5MTdiY2UyMzI1NzU2NWYyZTc4MzA1NDM3MzY5ZTIwNDg3MTljMTc2MmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YTZmYzIwMzM0MjkzMTBlNDUwOTg4OGQ5MzZjNDlkMDNmZTdmMWIzOTg1ZWMzOWQ3NzNmOWU2YmRlMjU1MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0ODliZjhjMWRmYWY5N2JmNmFiZWNkY2U1MzQ4OGJlYTRmNDg5NDcyM2Y0NWU1M2FmMDIxNzljNDM2NjdjNmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.5.2",
+    "at": "2026-11-12T08:50:59.286Z"
+  }
+}
