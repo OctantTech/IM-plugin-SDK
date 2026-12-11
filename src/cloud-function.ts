@@ -4,7 +4,12 @@
  * 端点约定：`https://workspace.intematrix.tech/{conversationId}/{pluginId}/{fn}`
  * 计费约定：插件云函数涉及积分消耗时固定只从当前用户的**现金桶（cash_only）**扣费。
  */
+import type { CloudFunctionBillingBridge } from './billing';
+import type { CloudFunctionCacheBridge } from './cache';
 import type { CloudFunctionMode } from './manifest';
+import type { CloudFunctionNotifyBridge } from './notify';
+import type { CloudFunctionStorageBridge } from './storage';
+import type { PluginInvocationMeta, PluginLogger } from './types';
 
 export interface CloudFunctionUserContext {
 	userId: string;
@@ -47,8 +52,20 @@ export interface CloudFunctionContext {
 	user: CloudFunctionUserContext;
 	/** 插件配置参数（明文/密文参数由宿主按需注入）。 */
 	params: Record<string, string>;
-	/** 官方 LLM 能力桥（仅在 manifest.capabilities.hostApis 包含 `llm` 时提供）。 */
+	/** 本次调用的审计元信息。 */
+	meta?: PluginInvocationMeta;
+	/** 结构化日志记录器。 */
+	logger?: PluginLogger;
+	/** 官方 LLM 能力桥（manifest.capabilities.hostApis 包含 `llm` 时提供）。 */
 	llm?: CloudFunctionLlmBridge;
+	/** 插件隔离缓存桥（TTL KV / 计数）。 */
+	cache?: CloudFunctionCacheBridge;
+	/** 插件隔离持久化文件存储桥（防路径穿越）。 */
+	storage?: CloudFunctionStorageBridge;
+	/** 现金桶计费与官方/开发者分润流转桥。 */
+	billing?: CloudFunctionBillingBridge;
+	/** 通知与结构化错误日志桥（余额不足告警 / 错误上报 / 自定义通知）。 */
+	notify?: CloudFunctionNotifyBridge;
 	signal: AbortSignal;
 	/** 快捷读取 JSON 请求体。 */
 	json<T = Record<string, unknown>>(): Promise<T>;

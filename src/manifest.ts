@@ -439,6 +439,10 @@ export const unifiedPluginCloudFunctionSchema = z.object({
 	auth: z.enum(['user_key', 'session', 'public']).default('user_key'),
 	/** 计费桶约束：云函数积分消耗固定只走现金桶（`cash_only`）。 */
 	billingMode: z.enum(['cash_only', 'free']).default('cash_only'),
+	/** 计费归属流转：官方计费（`official`）归平台；开发者计费（`developer`）按分润流转结算给开发者。 */
+	billingOwner: z.enum(['official', 'developer']).optional(),
+	/** 开发者计费时的平台抽成基点（0–10000，缺省按平台默认费率）。 */
+	platformFeeBps: z.number().int().min(0).max(10000).optional(),
 	/** 可选按次固定积分单价（仅现金桶扣费；按量/LLM token 计费时可省略）。 */
 	pricePoints: z.number().min(0).max(1_000_000).optional(),
 	/** 单次执行超时（SSE/WS 可更长，最高 15 分钟）。 */
@@ -461,7 +465,21 @@ export const unifiedPluginCapabilitiesSchema = z
 		runtime: unifiedPluginRuntimeSchema.optional(),
 		provider: z.record(z.string(), z.unknown()).optional(),
 		hostApis: z
-			.array(z.enum(['files', 'exec', 'secrets', 'apiKeys', 'events', 'runtime', 'llm']))
+			.array(
+				z.enum([
+					'files',
+					'exec',
+					'secrets',
+					'apiKeys',
+					'events',
+					'runtime',
+					'llm',
+					'cache',
+					'storage',
+					'billing',
+					'notify'
+				])
+			)
 			.max(20)
 			.default([])
 	})
