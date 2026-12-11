@@ -405,19 +405,67 @@ export const unifiedPluginRuntimeSchema = z.object({
 	testCommand: z.string().min(1).max(300).optional()
 });
 
+export const CLOUD_FUNCTION_MODES = ['http', 'sse', 'ws'] as const;
+export type CloudFunctionMode = (typeof CLOUD_FUNCTION_MODES)[number];
+
+export const CLOUD_FUNCTION_HTTP_METHODS = [
+	'GET',
+	'POST',
+	'PUT',
+	'PATCH',
+	'DELETE',
+	'OPTIONS'
+] as const;
+export type CloudFunctionHttpMethod = (typeof CLOUD_FUNCTION_HTTP_METHODS)[number];
+
+export const unifiedPluginCloudFunctionSchema = z.object({
+	/** 路由末段名（如 `index` / `chat` / `models`），对应 `/{conversationId}/{pluginId}/{name}`。 */
+	name: z
+		.string()
+		.min(1)
+		.max(64)
+		.regex(/^[a-z0-9][a-z0-9._-]*$/, 'cloudFunction name 必须是小写字母/数字/._-'),
+	displayName: z.string().min(1).max(80).optional(),
+	description: z.string().max(1000).default(''),
+	/** 协议模式：普通 HTTP、SSE 流式、WebSocket 双向长连接。 */
+	mode: z.enum(CLOUD_FUNCTION_MODES).default('http'),
+	/** 插件内可执行入口（相对插件根，如 `functions/index.mjs`）。 */
+	entry: z.string().regex(relativePathPattern),
+	/** 允许的 HTTP 方法；`ws` 模式自动走 GET 升级。 */
+	methods: z.array(z.enum(CLOUD_FUNCTION_HTTP_METHODS)).min(1).max(6).optional(),
+	/** 入口运行时。 */
+	runtime: z.enum(['node', 'bun']).default('bun'),
+	/** 鉴权策略：默认 `user_key`（当前登录用户或 Bearer API Key，默认使用当前用户 Key）。 */
+	auth: z.enum(['user_key', 'session', 'public']).default('user_key'),
+	/** 计费桶约束：云函数积分消耗固定只走现金桶（`cash_only`）。 */
+	billingMode: z.enum(['cash_only', 'free']).default('cash_only'),
+	/** 可选按次固定积分单价（仅现金桶扣费；按量/LLM token 计费时可省略）。 */
+	pricePoints: z.number().min(0).max(1_000_000).optional(),
+	/** 单次执行超时（SSE/WS 可更长，最高 15 分钟）。 */
+	timeoutMs: z
+		.number()
+		.int()
+		.min(1000)
+		.max(15 * 60 * 1000)
+		.default(5 * 60 * 1000)
+});
+
+export type UnifiedPluginCloudFunction = z.infer<typeof unifiedPluginCloudFunctionSchema>;
+
 export const unifiedPluginCapabilitiesSchema = z
 	.object({
 		tools: z.array(unifiedPluginToolSchema).max(64).default([]),
+		cloudFunctions: z.array(unifiedPluginCloudFunctionSchema).max(32).default([]),
 		skills: z.array(unifiedPluginSkillSchema).max(64).default([]),
 		hooks: z.array(unifiedPluginHookSchema).max(64).default([]),
 		runtime: unifiedPluginRuntimeSchema.optional(),
 		provider: z.record(z.string(), z.unknown()).optional(),
 		hostApis: z
-			.array(z.enum(['files', 'exec', 'secrets', 'apiKeys', 'events', 'runtime']))
+			.array(z.enum(['files', 'exec', 'secrets', 'apiKeys', 'events', 'runtime', 'llm']))
 			.max(20)
 			.default([])
 	})
-	.default({ tools: [], skills: [], hooks: [], hostApis: [] });
+	.default({ tools: [], cloudFunctions: [], skills: [], hooks: [], hostApis: [] });
 
 export const unifiedPluginManifestSchema = z
 	.object({
@@ -502,6 +550,17 @@ export const unifiedPluginManifestSchema = z
 				});
 			}
 			depIds.add(dependency.id);
+		}
+		const fnNames = new Set<string>();
+		for (const [index, fn] of manifest.capabilities.cloudFunctions.entries()) {
+			if (fnNames.has(fn.name)) {
+				ctx.addIssue({
+					code: 'custom',
+					message: `cloudFunction name 重复：${fn.name}`,
+					path: ['capabilities', 'cloudFunctions', index, 'name']
+				});
+			}
+			fnNames.add(fn.name);
 		}
 		for (const [name, path] of [
 			['privacy', manifest.legal.privacy],

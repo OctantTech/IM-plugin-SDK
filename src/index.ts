@@ -1,3 +1,4 @@
+export * from './cloud-function';
 export * from './crypto';
 export * from './dependencies';
 export * from './manifest';
