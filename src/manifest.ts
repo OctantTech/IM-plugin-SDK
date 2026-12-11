@@ -42,7 +42,11 @@ export const pluginParamSchema = z
 		type: z
 			.enum(['text', 'textarea', 'url', 'number', 'boolean', 'select', 'json'])
 			.default('text'),
-		kind: z.enum(['plain', 'secret']),
+		kind: z.enum(['plain', 'secret', 'e2e']),
+		/** e2e 参数：由插件公钥加密，平台不解密。 */
+		e2e: z
+			.object({ alg: z.literal('x25519-aes256gcm').default('x25519-aes256gcm') })
+			.optional(),
 		required: z.boolean().default(false),
 		default: z.string().max(2000).optional(),
 		placeholder: z.string().max(200).optional(),
@@ -55,6 +59,9 @@ export const pluginParamSchema = z
 	.superRefine((param, ctx) => {
 		if (param.kind === 'secret' && param.default !== undefined) {
 			ctx.addIssue({ code: 'custom', message: 'secret 参数不允许默认值', path: ['default'] });
+		}
+		if (param.kind === 'e2e' && !param.e2e) {
+			ctx.addIssue({ code: 'custom', message: 'e2e 参数必须声明 e2e.alg', path: ['e2e'] });
 		}
 		if (param.type === 'select' && (param.options?.length ?? 0) === 0) {
 			ctx.addIssue({ code: 'custom', message: 'select 参数必须给 options', path: ['options'] });
@@ -325,6 +332,29 @@ export const unifiedPluginInstallSchema = z
 		}
 	});
 
+export const pluginBillingResolveSchema = z.object({
+	entry: z.string().regex(relativePathPattern),
+	runtime: z.enum(['node', 'bun', 'python', 'shell']).optional(),
+	timeoutMs: z.number().int().min(100).max(10_000).default(3000)
+});
+
+export const pluginBillingRuleSchema = z
+	.object({
+		userKeyParam: z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/),
+		userKeyPricePoints: z.number().min(0).max(1_000_000),
+		onUserKeyFailure: z.enum(['error', 'developer_fallback']).default('error'),
+		resolve: pluginBillingResolveSchema
+	})
+	.superRefine((rule, ctx) => {
+		if (Math.abs(rule.userKeyPricePoints * 100 - Math.round(rule.userKeyPricePoints * 100)) > 1e-9) {
+			ctx.addIssue({
+				code: 'custom',
+				message: 'userKeyPricePoints 最多两位小数',
+				path: ['userKeyPricePoints']
+			});
+		}
+	});
+
 export const unifiedPluginToolSchema = z.object({
 	name: z.string().regex(/^[a-z][a-z0-9._-]*$/, 'tool name 必须小写字母/数字/._-'),
 	displayName: z.string().min(1).max(80).optional(),
@@ -341,7 +371,9 @@ export const unifiedPluginToolSchema = z.object({
 		.int()
 		.min(1000)
 		.max(30 * 60 * 1000)
-		.optional()
+		.optional(),
+	/** 条件计费：用户自备 key 免费/降级开发者 key。 */
+	billing: pluginBillingRuleSchema.optional()
 });
 
 export const unifiedPluginSkillSchema = z.object({
