@@ -1,6 +1,6 @@
 {
   "name": "@octanttech/plugin-runtime-sdk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
   "type": "module",
   "main": "./dist/index.js",
@@ -12,7 +12,7 @@
     }
   },
   "scripts": {
-    "build": "bun build src/index.ts --target=node --format=esm --outfile dist/index.js --external semver --external sm-crypto --external zod && tsc -p tsconfig.build.json",
+    "build": "bun build src/index.ts --target=node --format=esm --outfile dist/index.js --external semver --external sm-crypto --external zod && bun build src/e2e-keygen.ts --target=node --format=esm --outfile dist/e2e-keygen.js --external semver --external sm-crypto --external zod && tsc -p tsconfig.build.json",
     "check-types": "tsc --noEmit",
     "test": "vitest run",
     "keys": "bun scripts/generate-keys.ts"
@@ -40,5 +40,8 @@
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "bin": {
+    "imx-e2e-keygen": "./dist/e2e-keygen.js"
   }
 }
