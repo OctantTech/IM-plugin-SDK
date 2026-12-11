@@ -29,3 +29,24 @@ bun install
 bun run check-types
 bun run test
 ```
+
+## e2e 参数（SSH 私钥）
+
+插件在 `plugin.json` 声明 `params[].kind = "e2e"`，安装脚本调用 runner 内置 CLI 生成 per-install 密钥对：
+
+```bash
+imx-e2e-keygen --out "$IMX_E2E_DIR"
+# 生成 e2e-private.pem（0600）与 e2e-public-key.json
+```
+
+运行时用私钥解密平台下发的信封：
+
+```ts
+import { decryptPluginE2eParam } from '@octanttech/plugin-runtime-sdk';
+
+const envelope = JSON.parse(params.sshPrivateKey);
+const pem = await readFile(`${process.env.IMX_E2E_DIR}/e2e-private.pem`, 'utf8');
+const sshKey = decryptPluginE2eParam(pem, envelope, { paramKey: 'sshPrivateKey' });
+```
+
+SSH 用完立即删除临时文件并限制权限；平台服务不持有私钥。
