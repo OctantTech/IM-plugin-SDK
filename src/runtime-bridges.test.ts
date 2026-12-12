@@ -1,21 +1,52 @@
 import { describe, expect, it } from 'vitest';
 import { computeDeveloperRevenueSplit, roundPluginPoints } from './billing';
-import { createMemoryCache } from './cache';
+import {
+	buildSaasCacheKey,
+	clampCacheTtlSeconds,
+	createMemoryCache,
+	DEFAULT_CACHE_TTL_SECONDS,
+	MAX_CACHE_TTL_SECONDS
+} from './cache';
 import { isPluginRuntimeError, PluginRuntimeError } from './errors';
 import { createConsoleNotifyBridge } from './notify';
 import { assertSafeStoragePath, createMemoryStorage } from './storage';
 
 describe('SDK runtime bridges (cache / storage / billing / notify / errors)', () => {
-	it('cache supports TTL, incr and getOrSet', async () => {
+	it('cache supports SaaS prefix, max TTL clamping, GC sweep, incr and getOrSet', async () => {
 		let now = 1_000_000;
-		const cache = createMemoryCache({ namespace: 'p1', now: () => now });
+		const cache = createMemoryCache({
+			scope: { tenantId: 'user-42', workspaceId: 'proj-99', pluginId: 'official-llm-relay' },
+			gcIntervalMs: 0,
+			now: () => now
+		});
+		expect(cache.keyPrefix).toBe('imx:plugin-cache:t:user-42:w:proj-99:p:official-llm-relay');
+		expect(
+			buildSaasCacheKey(
+				{ tenantId: 'user-42', workspaceId: 'proj-99', pluginId: 'official-llm-relay' },
+				'rate:limit'
+			)
+		).toBe('imx:plugin-cache:t:user-42:w:proj-99:p:official-llm-relay:rate:limit');
+
+		// 超过上限的 TTL 自动钳制到 7 天，不传/<=0 使用默认 1 小时
+		expect(clampCacheTtlSeconds(999_999_999)).toBe(MAX_CACHE_TTL_SECONDS);
+		expect(clampCacheTtlSeconds(undefined)).toBe(DEFAULT_CACHE_TTL_SECONDS);
+		expect(clampCacheTtlSeconds(0)).toBe(DEFAULT_CACHE_TTL_SECONDS);
+		expect(clampCacheTtlSeconds(120)).toBe(120);
+
+		// 即使传入超长 TTL，超过 7 天上限后也会被 GC 清理
+		await cache.set('k-clamped', 'v', { ttlSeconds: MAX_CACHE_TTL_SECONDS * 10 });
 		await cache.set('k1', { a: 1 }, { ttlSeconds: 10 });
 		expect(await cache.get('k1')).toEqual({ a: 1 });
 		expect(await cache.has('k1')).toBe(true);
 
 		now += 11_000;
+		expect(cache.sweep()).toBe(1);
 		expect(await cache.get('k1')).toBeNull();
-		expect(await cache.has('k1')).toBe(false);
+		expect(await cache.get('k-clamped')).toBe('v');
+
+		now += MAX_CACHE_TTL_SECONDS * 1000;
+		expect(cache.sweep()).toBe(1);
+		expect(await cache.get('k-clamped')).toBeNull();
 
 		expect(await cache.incr('hits', 1, 60)).toBe(1);
 		expect(await cache.incr('hits', 4, 60)).toBe(5);
@@ -32,6 +63,7 @@ describe('SDK runtime bridges (cache / storage / billing / notify / errors)', ()
 		expect(v1).toBe('hello');
 		expect(v2).toBe('hello');
 		expect(calls).toBe(1);
+		cache.dispose();
 	});
 
 	it('storage enforces safe paths and supports text/json/bytes/list', async () => {
