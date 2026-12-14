@@ -355,6 +355,28 @@ export const pluginBillingRuleSchema = z
 		}
 	});
 
+/** 云函数条件计费：默认（开发者 key）价 / 用户自备 key 价。 */
+export const cloudFunctionBillingRuleSchema = z
+	.object({
+		userKeyParam: z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/),
+		/** 固定价模式下用户 key 的价格；按量计费（无 pricePoints）时可省略。 */
+		userKeyPricePoints: z.number().min(0).max(1_000_000).optional(),
+		onUserKeyFailure: z.enum(['error', 'developer_fallback']).default('error'),
+		resolve: pluginBillingResolveSchema
+	})
+	.superRefine((rule, ctx) => {
+		if (
+			rule.userKeyPricePoints !== undefined &&
+			Math.abs(rule.userKeyPricePoints * 100 - Math.round(rule.userKeyPricePoints * 100)) > 1e-9
+		) {
+			ctx.addIssue({
+				code: 'custom',
+				message: 'userKeyPricePoints 最多两位小数',
+				path: ['userKeyPricePoints']
+			});
+		}
+	});
+
 export const unifiedPluginToolSchema = z.object({
 	name: z.string().regex(/^[a-z][a-z0-9._-]*$/, 'tool name 必须小写字母/数字/._-'),
 	displayName: z.string().min(1).max(80).optional(),
@@ -445,6 +467,8 @@ export const unifiedPluginCloudFunctionSchema = z.object({
 	platformFeeBps: z.number().int().min(0).max(10000).optional(),
 	/** 可选按次固定积分单价（仅现金桶扣费；按量/LLM token 计费时可省略）。 */
 	pricePoints: z.number().min(0).max(1_000_000).optional(),
+	/** 条件计费：用户自备 key 免费/降价；未声明时只按 pricePoints/billingMode 计费。 */
+	billing: cloudFunctionBillingRuleSchema.optional(),
 	/** 单次执行超时（SSE/WS 可更长，最高 15 分钟）。 */
 	timeoutMs: z
 		.number()
@@ -579,6 +603,26 @@ export const unifiedPluginManifestSchema = z
 				});
 			}
 			fnNames.add(fn.name);
+			if (!fn.billing) continue;
+			const param = manifest.params.find((item) => item.key === fn.billing!.userKeyParam);
+			if (!param || (param.kind !== 'plain' && param.kind !== 'secret')) {
+				ctx.addIssue({
+					code: 'custom',
+					message: `billing.userKeyParam ${fn.billing.userKeyParam} 必须是已声明的 plain/secret 参数`,
+					path: ['capabilities', 'cloudFunctions', index, 'billing', 'userKeyParam']
+				});
+			}
+			if (
+				fn.billing.userKeyPricePoints !== undefined &&
+				fn.pricePoints !== undefined &&
+				fn.billing.userKeyPricePoints > fn.pricePoints
+			) {
+				ctx.addIssue({
+					code: 'custom',
+					message: 'userKeyPricePoints 不能大于 pricePoints',
+					path: ['capabilities', 'cloudFunctions', index, 'billing', 'userKeyPricePoints']
+				});
+			}
 		}
 		for (const [name, path] of [
 			['privacy', manifest.legal.privacy],
