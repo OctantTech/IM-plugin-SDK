@@ -1,6 +1,6 @@
 {
   "name": "@octanttech/plugin-runtime-sdk",
-  "version": "1.2.1",
+  "version": "1.2.3",
   "private": false,
   "type": "module",
   "main": "./dist/index.js",
@@ -13,6 +13,7 @@
   },
   "scripts": {
     "build": "bun build src/index.ts --target=node --format=esm --outfile dist/index.js --external semver --external sm-crypto --external zod && bun build src/e2e-keygen.ts --target=node --format=esm --outfile dist/e2e-keygen.js --external semver --external sm-crypto --external zod && tsc -p tsconfig.build.json",
+    "prepack": "bun run build",
     "check-types": "tsc --noEmit",
     "test": "vitest run",
     "keys": "bun scripts/generate-keys.ts"
@@ -28,7 +29,7 @@
     "vitest": "^3.2.4",
     "@types/node": "^24.0.0"
   },
-  "description": "InteMatrix plugin runtime SDK: manifest 校验、crypto/sm4 密文协议、依赖声明与工具定义（平台插件开发用）",
+  "description": "InteMatrix plugin runtime SDK: manifest \u6821\u9a8c\u3001crypto/sm4 \u5bc6\u6587\u534f\u8bae\u3001\u4f9d\u8d56\u58f0\u660e\u4e0e\u5de5\u5177\u5b9a\u4e49\uff08\u5e73\u53f0\u63d2\u4ef6\u5f00\u53d1\u7528\uff09",
   "repository": {
     "type": "git",
     "url": "https://github.com/OctantTech/IM-plugin-SDK.git"

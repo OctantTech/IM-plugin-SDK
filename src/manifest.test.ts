@@ -155,6 +155,19 @@ describe('plugin.json v4 统一插件', () => {
 		expect('fs' in result.manifest.permissions).toBe(false);
 	});
 
+	it('接受 llm 等云函数宿主能力，仍拒绝未知 hostApi', () => {
+		const manifest = baseUnified();
+		manifest.capabilities.hostApis = ['llm', 'apiKeys'];
+		const result = validateUnifiedPluginManifest(manifest);
+		expect(result.ok).toBe(true);
+		if (!result.ok) return;
+		expect(result.manifest.capabilities.hostApis).toContain('llm');
+
+		const unknown = baseUnified();
+		unknown.capabilities.hostApis = ['llm', 'shell'];
+		expect(validateUnifiedPluginManifest(unknown).ok).toBe(false);
+	});
+
 	it('拒绝 .proplugin / .fastplugin，只接受 .plugin', () => {
 		expect(validateUnifiedPackageFileName('x.plugin').ok).toBe(true);
 		expect(validateUnifiedPackageFileName('x.proplugin').ok).toBe(false);
@@ -168,5 +181,104 @@ describe('plugin.json v4 统一插件', () => {
 		const badLegal = baseUnified();
 		badLegal.legal.privacy = 'privacy.md';
 		expect(validateUnifiedPluginManifest(badLegal).ok).toBe(false);
+	});
+});
+
+function baseUnifiedCloudFunction(cloudFunction: Record<string, unknown>) {
+	const base = baseUnified();
+	return {
+		...base,
+		params: [...base.params, { key: 'amapApiKey', label: 'AMap Key', kind: 'plain' }],
+		capabilities: { ...base.capabilities, cloudFunctions: [cloudFunction] }
+	};
+}
+
+describe('cloudFunctions 条件计费', () => {
+	it('接受固定价：用户 key 价 0、developer_fallback + resolve', () => {
+		const result = validateUnifiedPluginManifest(
+			baseUnifiedCloudFunction({
+				name: 'geocode',
+				entry: 'functions/geocode.mjs',
+				pricePoints: 5,
+				billing: {
+					userKeyParam: 'amapApiKey',
+					userKeyPricePoints: 0,
+					onUserKeyFailure: 'developer_fallback',
+					resolve: { entry: 'functions/resolve-key.mjs' }
+				}
+			})
+		);
+		expect(result.ok).toBe(true);
+	});
+
+	it('接受按量计费：无 pricePoints / userKeyPricePoints', () => {
+		const result = validateUnifiedPluginManifest(
+			baseUnifiedCloudFunction({
+				name: 'index',
+				mode: 'sse',
+				entry: 'functions/index.mjs',
+				billing: {
+					userKeyParam: 'amapApiKey',
+					onUserKeyFailure: 'developer_fallback',
+					resolve: { entry: 'functions/resolve-key.mjs' }
+				}
+			})
+		);
+		expect(result.ok).toBe(true);
+	});
+
+	it('拒绝未声明的 userKeyParam', () => {
+		const result = validateUnifiedPluginManifest(
+			baseUnifiedCloudFunction({
+				name: 'geocode',
+				entry: 'functions/geocode.mjs',
+				pricePoints: 5,
+				billing: {
+					userKeyParam: 'missingKey',
+					userKeyPricePoints: 0,
+					resolve: { entry: 'functions/resolve-key.mjs' }
+				}
+			})
+		);
+		expect(result.ok).toBe(false);
+	});
+
+	it('拒绝 userKeyPricePoints 大于 pricePoints', () => {
+		const result = validateUnifiedPluginManifest(
+			baseUnifiedCloudFunction({
+				name: 'geocode',
+				entry: 'functions/geocode.mjs',
+				pricePoints: 5,
+				billing: {
+					userKeyParam: 'amapApiKey',
+					userKeyPricePoints: 6,
+					resolve: { entry: 'functions/resolve-key.mjs' }
+				}
+			})
+		);
+		expect(result.ok).toBe(false);
+	});
+
+	it('拒绝缺少 resolve 或非法 onUserKeyFailure', () => {
+		const missingResolve = baseUnifiedCloudFunction({
+			name: 'geocode',
+			entry: 'functions/geocode.mjs',
+			pricePoints: 5,
+			billing: { userKeyParam: 'amapApiKey', userKeyPricePoints: 0 }
+		});
+		expect(validateUnifiedPluginManifest(missingResolve).ok).toBe(false);
+
+		const badPolicy = baseUnifiedCloudFunction({
+			name: 'geocode',
+			entry: 'functions/geocode.mjs',
+			pricePoints: 5,
+			billing: {
+				userKeyParam: 'amapApiKey',
+				userKeyPricePoints: 0,
+				onUserKeyFailure: 'always_free',
+				resolve: { entry: 'functions/resolve-key.mjs' }
+			}
+		});
+		expect(validateUnifiedPluginManifest(badPolicy).ok).toBe(false);
 	});
 });
