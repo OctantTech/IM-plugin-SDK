@@ -155,6 +155,19 @@ describe('plugin.json v4 统一插件', () => {
 		expect('fs' in result.manifest.permissions).toBe(false);
 	});
 
+	it('接受 llm 等云函数宿主能力，仍拒绝未知 hostApi', () => {
+		const manifest = baseUnified();
+		manifest.capabilities.hostApis = ['llm', 'apiKeys'];
+		const result = validateUnifiedPluginManifest(manifest);
+		expect(result.ok).toBe(true);
+		if (!result.ok) return;
+		expect(result.manifest.capabilities.hostApis).toContain('llm');
+
+		const unknown = baseUnified();
+		unknown.capabilities.hostApis = ['llm', 'shell'];
+		expect(validateUnifiedPluginManifest(unknown).ok).toBe(false);
+	});
+
 	it('拒绝 .proplugin / .fastplugin，只接受 .plugin', () => {
 		expect(validateUnifiedPackageFileName('x.plugin').ok).toBe(true);
 		expect(validateUnifiedPackageFileName('x.proplugin').ok).toBe(false);

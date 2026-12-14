@@ -15,6 +15,10 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run check-types
       - run: bun run test
+      - name: Build dist
+        # dist 被 .gitignore 忽略，package.json 的 files 只含 dist；
+        # 不构建就 npm publish 会发布一个没有入口的包。
+        run: bun run build
       - uses: actions/setup-node@v4
         with:
           node-version: 22

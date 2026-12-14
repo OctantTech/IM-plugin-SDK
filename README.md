@@ -8,7 +8,7 @@ InteMatrix 插件开发者 SDK。提供插件 manifest 校验、工具/Provider/
 # ~/.npmrc
 # @octanttech:registry=https://npm.pkg.github.com
 # //npm.pkg.github.com/:_authToken=<GITHUB_TOKEN>
-bun add @octanttech/plugin-runtime-sdk@^1.0.0
+bun add @octanttech/plugin-runtime-sdk@^1.2.2
 ```
 
 ```ts
@@ -29,6 +29,15 @@ bun install
 bun run check-types
 bun run test
 ```
+
+## 宿主能力（hostApis）
+
+`capabilities.hostApis` 声明插件需要的宿主 API，当前允许：
+
+`files`、`exec`、`secrets`、`apiKeys`、`events`、`runtime`、`llm`、`cache`、`storage`、`billing`、`notify`
+
+`llm` 面向云函数：宿主注入 `ctx.llm.chatCompletions()` / `ctx.llm.listModels()`，用于官方 LLM
+中转、按 token 计费等场景（见 `src/cloud-function.ts`）。SDK 只校验枚举，具体能力由宿主实现。
 
 ## e2e 参数（SSH 私钥）
 
