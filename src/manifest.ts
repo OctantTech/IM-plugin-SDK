@@ -117,6 +117,26 @@ export const pluginInstallSchema = z
 		}
 	});
 
+export const pluginI18nBlockSchema = z.object({
+	displayName: z.string().min(1).max(80).optional(),
+	name: z.string().min(1).max(80).optional(),
+	title: z.string().min(1).max(80).optional(),
+	description: z.string().max(500).optional(),
+	summary: z.string().max(500).optional(),
+	params: z
+		.record(
+			z.string().min(1).max(64),
+			z.object({
+				label: z.string().min(1).max(80).optional(),
+				description: z.string().max(500).optional(),
+				placeholder: z.string().max(200).optional()
+			})
+		)
+		.optional()
+});
+
+export const pluginI18nSchema = z.record(z.string().min(2).max(20), pluginI18nBlockSchema);
+
 export const pluginManifestSchema = z
 	.object({
 		schemaVersion: z.literal(2),
@@ -145,6 +165,8 @@ export const pluginManifestSchema = z
 			})
 			.optional(),
 		pluginMd: z.string().regex(relativePathPattern).default('PLUGIN.md'),
+		/** 插件展示文案的本地化内容，例如 i18n.en.displayName / description。 */
+		i18n: pluginI18nSchema.optional(),
 		dependencies: z.array(pluginDependencySchema).max(32).default([]),
 		params: z.array(pluginParamSchema).max(64).default([]),
 		permissions: pluginPermissionsSchema.default({
@@ -542,6 +564,8 @@ export const unifiedPluginManifestSchema = z
 			.object({ host: z.string().max(64).optional(), sandbox: z.string().max(64).optional() })
 			.optional(),
 		pluginMd: z.string().regex(relativePathPattern).default('PLUGIN.md'),
+		/** 插件展示文案的本地化内容，例如 i18n.en.displayName / description。 */
+		i18n: pluginI18nSchema.optional(),
 		dependencies: z.array(pluginDependencySchema).max(32).default([]),
 		params: z.array(pluginParamSchema).max(64).default([]),
 		permissions: unifiedPluginPermissionsSchema.default({ exec: false, net: [], secrets: [] }),

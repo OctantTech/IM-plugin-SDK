@@ -8,7 +8,7 @@ InteMatrix 插件开发者 SDK。提供插件 manifest 校验、工具/Provider/
 # ~/.npmrc
 # @octanttech:registry=https://npm.pkg.github.com
 # //npm.pkg.github.com/:_authToken=<GITHUB_TOKEN>
-bun add @octanttech/plugin-runtime-sdk@^1.2.2
+bun add @octanttech/plugin-runtime-sdk@^1.2.4
 ```
 
 ```ts
@@ -29,6 +29,28 @@ bun install
 bun run check-types
 bun run test
 ```
+
+## 多语言元数据（i18n）
+
+v2 / v4 manifest 可在 `plugin.json` 顶层声明 `i18n`，按 locale 块提供展示文案：
+
+```json
+{
+  "i18n": {
+    "en": {
+      "displayName": "Document Parser",
+      "description": "Parse PDF / DOCX into Markdown",
+      "params": {
+        "apiToken": { "label": "API Token", "description": "Used for authentication" }
+      }
+    }
+  }
+}
+```
+
+- locale 键支持 `en` / `en-US` / `zh-cn` / `zh-TW` 等；
+- locale 块支持 `displayName`、`name`、`title`、`description`、`summary` 及 `params` 文案；
+- 平台当前要求所有新插件版本提供 `i18n.en`；`PLUGIN-en.md` 与 `REPORT-en.md` 属于平台包文档，不在 manifest schema 内。
 
 ## 宿主能力（hostApis）
 
