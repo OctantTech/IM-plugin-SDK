@@ -56,6 +56,21 @@ function baseFast() {
 }
 
 describe('plugin.json v2 校验', () => {
+	it('旧版 manifest 接受并保留 i18n 多语言元数据', () => {
+		const withI18n = {
+			...basePro(),
+			i18n: {
+				en: { displayName: 'Maven Plugin', description: 'Maven plugin for InteMatrix' },
+				'zh-TW': { displayName: 'Maven 外掛' }
+			}
+		};
+		const result = validatePluginManifest(withI18n);
+		expect(result.ok).toBe(true);
+		if (result.ok) {
+			expect(result.manifest.i18n?.en?.displayName).toBe('Maven Plugin');
+		}
+	});
+
 	it('合法 Pro / Fast manifest 通过（含默认值填充）', () => {
 		const pro = validatePluginManifest(basePro());
 		expect(pro.ok).toBe(true);
@@ -153,6 +168,30 @@ describe('plugin.json v4 统一插件', () => {
 		expect(result.manifest.capabilities.skills[0]?.requires).toContain('runtime:python');
 		expect('kind' in result.manifest).toBe(false);
 		expect('fs' in result.manifest.permissions).toBe(false);
+	});
+
+	it('接受并保留 i18n 多语言元数据，拒绝非法值', () => {
+		const withI18n = {
+			...baseUnified(),
+			i18n: {
+				en: {
+					displayName: 'Document Parser',
+					description: 'Parse PDF/DOCX',
+					params: {
+						apiToken: { label: 'Token', description: 'API token', placeholder: 'Enter token' }
+					}
+				},
+				'zh-TW': { displayName: '文件解析' }
+			}
+		};
+		const result = validateUnifiedPluginManifest(withI18n);
+		expect(result.ok).toBe(true);
+		if (result.ok) {
+			expect(result.manifest.i18n?.en?.displayName).toBe('Document Parser');
+			expect(result.manifest.i18n?.en?.params?.apiToken?.label).toBe('Token');
+		}
+		const invalid = { ...baseUnified(), i18n: { en: { displayName: 123 } } };
+		expect(validateUnifiedPluginManifest(invalid).ok).toBe(false);
 	});
 
 	it('接受 llm 等云函数宿主能力，仍拒绝未知 hostApi', () => {
